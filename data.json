@@ -1595,5 +1595,57 @@
    "img3/2688.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j57",
+  "codigo": "AR-13",
+  "orden": 57,
+  "nombre": "Aretes Malla Dorada y Champán",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Dorado",
+   "Champán"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Círculos de malla de alambre dorado tejida a mano, bordeados de cristales color champán que también suben por el gancho. Ligeros y luminosos.",
+  "notas": "",
+  "portada": "img3/ar13.webp",
+  "fotos": [
+   "img3/ar13.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j58",
+  "codigo": "AR-14",
+  "orden": 58,
+  "nombre": "Aretes Malla Dorada y Negro",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Dorado",
+   "Negro"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Círculos de malla de alambre dorado tejida a mano, bordeados de cristales negros que también suben por el gancho. Contraste elegante.",
+  "notas": "",
+  "portada": "img3/ar14.webp",
+  "fotos": [
+   "img3/ar14.webp"
+  ],
+  "modelo3d": ""
  }
 ]
