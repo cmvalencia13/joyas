@@ -1,0 +1,1433 @@
+[
+ {
+  "id": "j01",
+  "codigo": "AR-01",
+  "orden": 1,
+  "nombre": "Aretes Sol de Ámbar",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Dorado",
+   "Ámbar"
+  ],
+  "precio": 28,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Dos soles tejidos a mano en alambre dorado, rodeados de cristales facetados color ámbar que atrapan la luz con cada movimiento. Ligeros y con cierre de poste, iluminan el rostro sin pesar.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2484_cut.webp",
+  "fotos": [
+   "img3/2484.webp",
+   "img3/2485.webp",
+   "img3/2486.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j02",
+  "codigo": "CO-01",
+  "orden": 2,
+  "nombre": "Collar Medallón Noche",
+  "tipo": "Collares",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cadena de eslabones",
+   "Cuentas negras",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Negro",
+   "Blanco perla"
+  ],
+  "precio": 35,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Un medallón de filigrana tejida a mano, con un anillo de cuentas negras y un borde de perlas, cuelga de una cadena dorada de eslabones con un tramo de cuentas negras. Contraste elegante para el día o la noche.",
+  "notas": "Confirmar si las cuentas negras son ónix o vidrio. Precio preliminar.",
+  "portada": "img3/2488_cut.webp",
+  "fotos": [
+   "img3/2488.webp",
+   "img3/2487.webp",
+   "img3/2489.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j03",
+  "codigo": "AR-02",
+  "orden": 3,
+  "nombre": "Aretes Aro de Perlas",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 38,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Aros de alambre dorado trenzado en espiral, bordeados de pequeñas perlas una por una y coronados por un disco dorado cepillado. Clásicos y con textura, hechos para lucir en cualquier ocasión.",
+  "notas": "Las perlas parecen de río (forma irregular); confirmar. Precio preliminar.",
+  "portada": "img3/2490_cut.webp",
+  "fotos": [
+   "img3/2490.webp",
+   "img3/2491.webp",
+   "img3/2492.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j04",
+  "codigo": "AN-01",
+  "orden": 4,
+  "nombre": "Anillo Flor de Perla",
+  "tipo": "Anillos",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perla barroca"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 35,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Una flor de cuatro pétalos tejida en alambre dorado como un encaje, con una perla barroca de brillo nacarado en el centro. Pieza escultural y ajustable, ninguna sale igual a otra.",
+  "notas": "Confirmar si es ajustable y la talla. Precio preliminar.",
+  "portada": "img3/2495_cut.webp",
+  "fotos": [
+   "img3/2495.webp",
+   "img3/2493.webp",
+   "img3/2494.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j05",
+  "codigo": "CO-02",
+  "orden": 5,
+  "nombre": "Collar Luna de Perlas",
+  "tipo": "Collares",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cadena de eslabones",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 42,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Un medallón en forma de cúpula cubierto de perlas engarzadas en alambre dorado, sobre una cadena de eslabones largos. Una pieza luminosa que resalta sobre cuello alto o escote.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2497_cut.webp",
+  "fotos": [
+   "img3/2497.webp",
+   "img3/2499.webp",
+   "img3/2498.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j06",
+  "codigo": "AR-03",
+  "orden": 6,
+  "nombre": "Aretes Encaje Bronce",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Bronce",
+   "Cobre"
+  ],
+  "precio": 32,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Cientos de cristales facetados color bronce tejidos uno a uno en un círculo calado, con un botón a juego en la parte superior. Aretes de gran formato que brillan como metal pulido y se sienten ligeros.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2500_cut.webp",
+  "fotos": [
+   "img3/2500.webp",
+   "img3/2501.webp",
+   "img3/2502.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j07",
+  "codigo": "AR-04",
+  "orden": 7,
+  "nombre": "Aretes Encaje Esmeralda",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Verde",
+   "Tornasol"
+  ],
+  "precio": 32,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "La misma pieza calada de nuestro encaje, en cristales verde esmeralda con reflejos tornasol que cambian de verde a violeta según la luz. Un toque de color protagonista.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2503_cut.webp",
+  "fotos": [
+   "img3/2503.webp",
+   "img3/2504.webp",
+   "img3/2505.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j08",
+  "codigo": "AN-02",
+  "orden": 8,
+  "nombre": "Anillo Nido de Perla",
+  "tipo": "Anillos",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perla"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 30,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Espirales de alambre dorado enrolladas a mano, capa sobre capa, forman un nido alrededor de una perla. Una flor luminosa y con volumen que se luce sola en la mano.",
+  "notas": "En la foto del conjunto salen dos aretes a juego: ¿se venden también, por separado o como conjunto? Confirmar si el anillo es ajustable. Precio preliminar.",
+  "portada": "img3/nido_cut.webp",
+  "fotos": [
+   "img3/nido.webp",
+   "img3/nido_set.webp",
+   "img3/nido_mano.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j09",
+  "codigo": "CJ-01",
+  "orden": 9,
+  "nombre": "Conjunto Noche y Perla",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cuentas negras",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Negro",
+   "Blanco perla"
+  ],
+  "precio": 48,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Pulsera de eslabones dorados con medallones tejidos de cuentas negras y perlas, acompañada de aretes de medallón con un gancho de cuentas negras que abraza la oreja. Un juego de contraste clásico, hecho para usarse junto o por separado.",
+  "notas": "Incluye pulsera y aretes. Confirmar si se venden también por separado y si las cuentas negras son ónix o vidrio. Precio preliminar.",
+  "portada": "img3/2546_cut.webp",
+  "fotos": [
+   "img3/2545.webp",
+   "img3/2546.webp",
+   "img3/2544.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j10",
+  "codigo": "CJ-02",
+  "orden": 10,
+  "nombre": "Conjunto Porcelana Azul",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Cadena dorada",
+   "Cuentas de porcelana",
+   "Cuentas azules",
+   "Perlas",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Azul",
+   "Blanco",
+   "Dorado"
+  ],
+  "precio": 45,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Collar de cadena dorada con cuentas de porcelana pintada en azul, cuentas azul cobalto y perlas, con aretes de porcelana envueltos en alambre dorado en forma de gota. Fresco y luminoso, inspirado en la loza azul y blanca.",
+  "notas": "Incluye collar y aretes. Precio preliminar.",
+  "portada": "img3/2549_cut.webp",
+  "fotos": [
+   "img3/2549.webp",
+   "img3/2547.webp",
+   "img3/2551.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j11",
+  "codigo": "AR-05",
+  "orden": 11,
+  "nombre": "Aretes Argolla Porcelana",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Perlas",
+   "Cuenta de porcelana"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla",
+   "Azul"
+  ],
+  "precio": 25,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Argollas doradas de forma rectangular de las que cuelga un aro de perlas con una cuenta de porcelana pintada a mano en azul. Ligeros, fáciles de combinar y con un detalle de color.",
+  "notas": "Confirmar si las perlas son de río. Precio preliminar.",
+  "portada": "img3/2553_cut.webp",
+  "fotos": [
+   "img3/2553.webp",
+   "img3/2552.webp",
+   "img3/2554.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j12",
+  "codigo": "AN-03",
+  "orden": 12,
+  "nombre": "Anillo Perla y Cobalto",
+  "tipo": "Anillos",
+  "materiales": [
+   "Perlas",
+   "Cuentas azules",
+   "Cuenta de porcelana",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Azul",
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 18,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Anillo de perlas alternadas con cuentas azul cobalto y una cuenta de porcelana, unidas con pequeños separadores dorados. Cómodo y alegre para el día a día.",
+  "notas": "Confirmar si es elástico y la talla. Precio preliminar.",
+  "portada": "img3/2555_cut.webp",
+  "fotos": [
+   "img3/2555.webp",
+   "img3/2556.webp",
+   "img3/2557.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j13",
+  "codigo": "AR-06",
+  "orden": 13,
+  "nombre": "Aretes Argolla Cobalto",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Perlas",
+   "Cuentas azules",
+   "Cuenta de porcelana"
+  ],
+  "colores": [
+   "Azul",
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 26,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Argollas rectangulares con un aro de perlas, cuentas azul cobalto y porcelana azul y blanca. La versión más intensa en color de la línea de porcelana.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2559_cut.webp",
+  "fotos": [
+   "img3/2559.webp",
+   "img3/2560.webp",
+   "img3/2558.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j14",
+  "codigo": "CO-03",
+  "orden": 14,
+  "nombre": "Collar Lazo Esmeralda",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristales facetados",
+   "Piedra verde",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Verde",
+   "Dorado"
+  ],
+  "precio": 35,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Collar largo de cristales verdes facetados que se enreda al cuello o se anuda como lazo, con una piedra verde en cada extremo y detalles dorados. Se puede llevar de varias formas: largo, doble o anudado.",
+  "notas": "Confirmar el tipo de piedra verde de las puntas y el largo total. Precio preliminar.",
+  "portada": "img3/2561_cut.webp",
+  "fotos": [
+   "img3/2561.webp",
+   "img3/2562.webp",
+   "img3/2563.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j15",
+  "codigo": "CJ-03",
+  "orden": 15,
+  "nombre": "Conjunto Gota de Perla",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cadena dorada",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 42,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Collar de cadena dorada con un dije de perla envuelta en alambre en forma de gota, y aretes a juego con la misma técnica. Elegante y sencillo, para ocasión especial o para todos los días.",
+  "notas": "Incluye collar y aretes. Precio preliminar.",
+  "portada": "img3/2564_cut.webp",
+  "fotos": [
+   "img3/2564.webp",
+   "img3/2565.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j16",
+  "codigo": "CJ-04",
+  "orden": 16,
+  "nombre": "Conjunto Perla Sencilla",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Cuentas doradas",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 35,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Gargantilla de cuentas doradas con una perla al centro, con aretes de perla colgante a juego. Un conjunto delicado que va con todo.",
+  "notas": "Incluye gargantilla y aretes. Confirmar si las perlas son de río. Precio preliminar.",
+  "portada": "img3/2566_cut.webp",
+  "fotos": [
+   "img3/2566.webp",
+   "img3/2567.webp",
+   "img3/2568.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j17",
+  "codigo": "PU-01",
+  "orden": 17,
+  "nombre": "Pulsera Perla Moneda",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Perlas moneda",
+   "Alambre bañado en oro",
+   "Cadena de eslabones"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 32,
+  "estado": "disponible",
+  "cantidad": 1,
+  "descripcion": "Perlas planas tipo moneda engarzadas en alambre dorado con espirales tejidas a mano, unidas por eslabones y con dijes de estrella y corazón. Una pulsera con movimiento y mucho brillo.",
+  "notas": "Confirmar si son perlas de río. Precio preliminar.",
+  "portada": "img3/2570_cut.webp",
+  "fotos": [
+   "img3/2570.webp",
+   "img3/2571.webp",
+   "img3/2572.webp"
+  ],
+  "modelo3d": "",
+  "visible": true
+ },
+ {
+  "id": "j18",
+  "codigo": "AR-07",
+  "orden": 18,
+  "nombre": "Aretes Medallón Blanco y Negro",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perlas",
+   "Cuentas negras"
+  ],
+  "colores": [
+   "Dorado",
+   "Negro",
+   "Blanco perla"
+  ],
+  "precio": 25,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Medallones de alambre dorado tejido a mano que guardan perlas y cuentas negras, con gancho largo. Contraste clásico que combina con todo.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2591.webp",
+  "fotos": [
+   "img3/2591.webp",
+   "img3/2592.webp",
+   "img3/2590.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j19",
+  "codigo": "AR-08",
+  "orden": 19,
+  "nombre": "Aretes Jaula de Perla",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perla"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 20,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Una esfera de alambre dorado entrelazado que encierra una perla, como una pequeña jaula de luz. Ligeros y llamativos.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2593.webp",
+  "fotos": [
+   "img3/2593.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j20",
+  "codigo": "PU-02",
+  "orden": 20,
+  "nombre": "Pulsera Cristal y Perla",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Perlas",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Blanco",
+   "Rosado",
+   "Durazno"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 3,
+  "visible": true,
+  "descripcion": "Pulsera de cristales facetados con perlas y separadores dorados. Hay una en cada color: blanco, rosado y durazno. Se usan solas o juntas.",
+  "notas": "Una de cada color: blanco, rosado y durazno. Precio preliminar.",
+  "portada": "img3/2596.webp",
+  "fotos": [
+   "img3/2596.webp",
+   "img3/2597.webp",
+   "img3/2595.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j21",
+  "codigo": "CO-04",
+  "orden": 21,
+  "nombre": "Collar Heishi Petróleo y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Cuentas heishi",
+   "Perla",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Verde petróleo",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Collar de discos heishi en verde petróleo con una perla al centro y detalles dorados. Fresco y fácil de llevar.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2598.webp",
+  "fotos": [
+   "img3/2598.webp",
+   "img3/2599.webp",
+   "img3/2600.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j22",
+  "codigo": "CO-05",
+  "orden": 22,
+  "nombre": "Collar Cadena Cubana y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada",
+   "Perla"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 22,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada tipo cubana con una perla grande al centro. Moderno, con peso y brillo.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2602.webp",
+  "fotos": [
+   "img3/2602.webp",
+   "img3/2601.webp",
+   "img3/2603.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j23",
+  "codigo": "AR-09",
+  "orden": 23,
+  "nombre": "Aretes Racimo Ámbar",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cristales facetados"
+  ],
+  "colores": [
+   "Ámbar",
+   "Dorado"
+  ],
+  "precio": 20,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Racimos de cristales color ámbar y bronce tejidos en alambre dorado, con gancho. Brillan como joya antigua.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2605.webp",
+  "fotos": [
+   "img3/2605.webp",
+   "img3/2606.webp",
+   "img3/2604.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j24",
+  "codigo": "PU-09",
+  "orden": 24,
+  "nombre": "Pulsera Clip y Perla Barroca",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cadena dorada tipo clip",
+   "Perla barroca"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 25,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Pulsera de cadena dorada con eslabones tipo clip y una perla barroca colgante. Tiene presencia y sirve para el día o la noche.",
+  "notas": "Antes estaba como collar CO-06. Precio preliminar.",
+  "portada": "img3/2608.webp",
+  "fotos": [
+   "img3/2608.webp",
+   "img3/2607.webp",
+   "img3/2609.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j25",
+  "codigo": "CO-07",
+  "orden": 25,
+  "nombre": "Collar Moño Negro",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada",
+   "Cuentas negras"
+  ],
+  "colores": [
+   "Negro",
+   "Dorado"
+  ],
+  "precio": 18,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada fina con un moño tejido en cuentas negras. Romántico y con estilo.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2611.webp",
+  "fotos": [
+   "img3/2611.webp",
+   "img3/2610.webp",
+   "img3/2612.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j26",
+  "codigo": "CO-08",
+  "orden": 26,
+  "nombre": "Collar Cruz de Perlas",
+  "tipo": "Collares",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Perlas",
+   "Cadena dorada"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 22,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cruz tejida a mano en alambre dorado con perlas en cada punta, en cadena fina. Delicado y especial para regalar.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2615.webp",
+  "fotos": [
+   "img3/2615.webp",
+   "img3/2613.webp",
+   "img3/2614.webp",
+   "img3/2616.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j27",
+  "codigo": "CO-09",
+  "orden": 27,
+  "nombre": "Collar Heishi Turquesa y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Cuentas heishi",
+   "Perla",
+   "Cierre dorado"
+  ],
+  "colores": [
+   "Turquesa",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Collar de discos heishi turquesa con una perla al centro y cierre dorado ajustable. Color de playa para todos los días.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2617.webp",
+  "fotos": [
+   "img3/2617.webp",
+   "img3/2618.webp",
+   "img3/2619.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j28",
+  "codigo": "CO-10",
+  "orden": 28,
+  "nombre": "Collar Flores y Perlas Multicolor",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Flores de vidrio",
+   "Perlas",
+   "Cierre dorado"
+  ],
+  "colores": [
+   "Multicolor",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla de colores con flores de vidrio y perlas irregulares, con cierre dorado ajustable. Alegre y lleno de color.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2620.webp",
+  "fotos": [
+   "img3/2620.webp",
+   "img3/2621.webp",
+   "img3/2622.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j29",
+  "codigo": "CO-11",
+  "orden": 29,
+  "nombre": "Collar Flores Azules y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Cuentas azules",
+   "Flores de vidrio",
+   "Perla"
+  ],
+  "colores": [
+   "Azul",
+   "Blanco"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla en tonos azules con flores de vidrio, cuentas cobalto y una perla al centro. Fresco y combinable.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2623.webp",
+  "fotos": [
+   "img3/2623.webp",
+   "img3/2624.webp",
+   "img3/2625.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j30",
+  "codigo": "CO-12",
+  "orden": 30,
+  "nombre": "Collar Arcoíris y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Perlas",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Multicolor",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla multicolor con perlas y separadores dorados, cierre ajustable. Sencillo y alegre.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2626.webp",
+  "fotos": [
+   "img3/2626.webp",
+   "img3/2627.webp",
+   "img3/2628.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j31",
+  "codigo": "CO-13",
+  "orden": 31,
+  "nombre": "Collar Celeste Ojo Turco",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristales",
+   "Cuentas negras",
+   "Ojo turco"
+  ],
+  "colores": [
+   "Celeste",
+   "Negro"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristalitos celestes con un ojo turco al centro entre cuentas negras. Un amuleto de protección para el día a día.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2630.webp",
+  "fotos": [
+   "img3/2630.webp",
+   "img3/2631.webp",
+   "img3/2632.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j32",
+  "codigo": "CO-14",
+  "orden": 32,
+  "nombre": "Collar Arcoíris de Perlas",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Perlas",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Multicolor",
+   "Blanco perla"
+  ],
+  "precio": 14,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla de colores con varias perlas al frente y detalles dorados. Más perlas, más brillo.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2633.webp",
+  "fotos": [
+   "img3/2633.webp",
+   "img3/2634.webp",
+   "img3/2635.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j33",
+  "codigo": "PU-03",
+  "orden": 33,
+  "nombre": "Pulsera Perlas y Sagrado Corazón",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Perlas",
+   "Flores de vidrio",
+   "Dije dorado"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Multicolor"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Perlas irregulares con florecitas de vidrio y un dije dorado de Sagrado Corazón.",
+  "notas": "Precio según etiqueta.",
+  "portada": "img3/2637.webp",
+  "fotos": [
+   "img3/2637.webp",
+   "img3/2636.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j34",
+  "codigo": "PU-04",
+  "orden": 34,
+  "nombre": "Pulsera Perlas y Ojo",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Perlas",
+   "Flores de vidrio",
+   "Dije dorado"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Multicolor"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Perlas irregulares con florecitas de vidrio y un dije dorado de ojo protector.",
+  "notas": "Precio según etiqueta.",
+  "portada": "img3/2638.webp",
+  "fotos": [
+   "img3/2638.webp",
+   "img3/2636.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j35",
+  "codigo": "PU-05",
+  "orden": 35,
+  "nombre": "Pulsera Perlas y Piedra Rosa",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Perlas",
+   "Piedra rosada translúcida",
+   "Cadena dorada"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Rosado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Perlas engarzadas en cadena dorada, con una piedra redonda rosada y translúcida, tipo cuarzo. Delicada y femenina.",
+  "notas": "Piedra tipo cuarzo, sin confirmar el material. Precio preliminar.",
+  "portada": "img3/2640.webp",
+  "fotos": [
+   "img3/2640.webp",
+   "img3/2639.webp",
+   "img3/2641.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j36",
+  "codigo": "PU-06",
+  "orden": 36,
+  "nombre": "Pulsera Perlas y Porcelana Roja",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Perlas",
+   "Cuentas de porcelana",
+   "Cuentas rojas"
+  ],
+  "colores": [
+   "Rojo",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Perlas con cuentas de porcelana pintada en rojo y cuentas rojas brillantes. Un toque de color vivo.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2643.webp",
+  "fotos": [
+   "img3/2643.webp",
+   "img3/2642.webp",
+   "img3/2644.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j37",
+  "codigo": "PU-07",
+  "orden": 37,
+  "nombre": "Pulsera Cadena y Perlitas",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cadena dorada",
+   "Perlas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena fina dorada con perlitas engarzadas a lo largo. Discreta y elegante para todos los días.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2645.webp",
+  "fotos": [
+   "img3/2645.webp",
+   "img3/2646.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j38",
+  "codigo": "AR-10",
+  "orden": 38,
+  "nombre": "Aretes Aro Amatista",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Cuentas tipo amatista"
+  ],
+  "colores": [
+   "Lila",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Argolla dorada de la que cuelga un aro de cuentas facetadas color amatista con detalles dorados. Suaves y fáciles de combinar.",
+  "notas": "Cuentas tipo amatista (imitación). Precio preliminar.",
+  "portada": "img3/2648.webp",
+  "fotos": [
+   "img3/2648.webp",
+   "img3/2647.webp",
+   "img3/2649.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j39",
+  "codigo": "AR-11",
+  "orden": 39,
+  "nombre": "Aretes Aro Turquesa",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Cuentas turquesa"
+  ],
+  "colores": [
+   "Turquesa",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Argolla dorada gruesa con un aro de cuentas turquesa. Color fresco y mucha presencia.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2651.webp",
+  "fotos": [
+   "img3/2651.webp",
+   "img3/2650.webp",
+   "img3/2652.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j40",
+  "codigo": "AR-12",
+  "orden": 40,
+  "nombre": "Aretes Espiral y Perla",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre",
+   "Perla"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Espiral de alambre enrollado a mano con una perla colgante. Modernos y ligeros.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2654.webp",
+  "fotos": [
+   "img3/2654.webp",
+   "img3/2653.webp",
+   "img3/2655.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j41",
+  "codigo": "CO-15",
+  "orden": 41,
+  "nombre": "Collar Cadena Eslabón Grande",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada"
+  ],
+  "colores": [
+   "Dorado"
+  ],
+  "precio": 25,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada larga de eslabones grandes con textura. Se usa larga o a doble vuelta.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2656.webp",
+  "fotos": [
+   "img3/2656.webp",
+   "img3/2657.webp",
+   "img3/2658.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j42",
+  "codigo": "CO-16",
+  "orden": 42,
+  "nombre": "Collar Moño Blanco",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Cierre dorado"
+  ],
+  "colores": [
+   "Blanco"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla blanca con un moño tejido al frente y cierre dorado ajustable. Tierno y fresco.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2659.webp",
+  "fotos": [
+   "img3/2659.webp",
+   "img3/2660.webp",
+   "img3/2661.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j43",
+  "codigo": "CO-17",
+  "orden": 43,
+  "nombre": "Collar Azul con Dije Flor",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristales",
+   "Cuentas azules",
+   "Dije dorado"
+  ],
+  "colores": [
+   "Azul",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales en varios tonos de azul con un dije dorado de flor brillante.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2662.webp",
+  "fotos": [
+   "img3/2662.webp",
+   "img3/2663.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j44",
+  "codigo": "CO-18",
+  "orden": 44,
+  "nombre": "Collar Mostacilla Flor Amarilla",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Flor de vidrio"
+  ],
+  "colores": [
+   "Multicolor",
+   "Amarillo"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla de colores con una flor amarilla al centro. Sencillo, alegre y económico.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2664.webp",
+  "fotos": [
+   "img3/2664.webp",
+   "img3/2665.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j45",
+  "codigo": "CO-19",
+  "orden": 45,
+  "nombre": "Collar Mostacilla Bloques de Color",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla"
+  ],
+  "colores": [
+   "Blanco",
+   "Rosado",
+   "Turquesa"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla blanca con bloques de rosado y turquesa. Minimalista y veraniego.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2666.webp",
+  "fotos": [
+   "img3/2666.webp",
+   "img3/2667.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j46",
+  "codigo": "CO-20",
+  "orden": 46,
+  "nombre": "Collar Mostacilla Flor Blanca",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Flor de vidrio"
+  ],
+  "colores": [
+   "Multicolor",
+   "Blanco"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla de colores con una flor blanca al centro.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2668.webp",
+  "fotos": [
+   "img3/2668.webp",
+   "img3/2669.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j47",
+  "codigo": "CO-21",
+  "orden": 47,
+  "nombre": "Collar Mostacilla Flor Negra",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Flor de vidrio"
+  ],
+  "colores": [
+   "Multicolor",
+   "Negro"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla de colores con una flor negra al centro.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2670.webp",
+  "fotos": [
+   "img3/2670.webp",
+   "img3/2671.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j48",
+  "codigo": "CO-22",
+  "orden": 48,
+  "nombre": "Collar Negro con Flor y Perlitas",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Flor de vidrio",
+   "Perlas"
+  ],
+  "colores": [
+   "Negro",
+   "Blanco"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla negra con una flor negra y perlitas a los lados. Elegante y discreto.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2672.webp",
+  "fotos": [
+   "img3/2672.webp",
+   "img3/2673.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j49",
+  "codigo": "CJ-05",
+  "orden": 49,
+  "nombre": "Conjunto Perla y Cruz Turquesa",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Perlas",
+   "Cruz turquesa",
+   "Separadores dorados",
+   "Ganchos"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Turquesa"
+  ],
+  "precio": 25,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Pulsera de perlas con una cruz turquesa y separadores dorados, con aretes de perla y cuenta turquesa a juego.",
+  "notas": "Incluye pulsera y aretes. Confirmar si se venden por separado. Precio preliminar.",
+  "portada": "img3/2675.webp",
+  "fotos": [
+   "img3/2675.webp",
+   "img3/2674.webp",
+   "img3/2677.webp",
+   "img3/2676.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j50",
+  "codigo": "PU-08",
+  "orden": 50,
+  "nombre": "Pulsera Cristal Pastel y Cruz",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Cruz",
+   "Separadores dorados"
+  ],
+  "colores": [
+   "Pastel",
+   "Blanco"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristalitos en tonos pastel con una cruz blanca y separadores dorados. Suave y delicada.",
+  "notas": "Precio preliminar.",
+  "portada": "img3/2680.webp",
+  "fotos": [
+   "img3/2680.webp",
+   "img3/2678.webp",
+   "img3/2679.webp"
+  ],
+  "modelo3d": ""
+ }
+]

@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de joyas</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Catálogo de joyería hecha a mano con fotos, precios en dólares y un botón para pedir cada pieza por WhatsApp. Cada joya tiene una vista interactiva y su galería de fotos. Incluye un panel de administración para editar descripciones, materiales, colores, precios y existencias. Parecido a una tienda en línea o lookbook de joyas artesanales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, cálido y artesanal: piezas hechas a mano por una persona
+   IDEA el estuche de lino de una joyera: piezas sobre tela arena, etiquetas escritas a mano
+   PICTURE las joyas recortadas, grandes, sobre círculos de lino; en el detalle se inclinan con el dedo
+   COLOUR arena #efe5d6, tinta café #2a1f18, dorado #a8823a, barro #9b5a3c como acento escaso
+   TYPE Cormorant Garamond para nombres y precios + Figtree para texto
+   LAYOUT laptop: banda con título y tres piezas, filtros, cuadrícula 3-4 col; teléfono: 2 col, detalle a pantalla completa */
+:root{color-scheme:light dark;--bg:light-dark(#efe5d6,#1c1611);--card:light-dark(#f7f0e5,#271f18);--linen:light-dark(#e6d9c5,#33291f);--ink:light-dark(#2a1f18,#f1e6d6);--soft:light-dark(#6b5a4b,#bcae9b);--gold:light-dark(#8e6a26,#d4b06a);--clay:light-dark(#9b5a3c,#d9926f);--line:light-dark(#d6c6ae,#43372b);--ok:light-dark(#3d6b4a,#8fc39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hide{display:none!important}
+.muted{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-size:26px;margin-right:auto}
+.brand small{display:block;font:500 13px Figtree,sans-serif;color:var(--soft);letter-spacing:0}
+.ico{width:20px;height:20px;flex:none;fill:currentColor}
+.short{display:none}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+@media(max-width:600px){.top .wrap{gap:8px;padding:8px 12px}.brand{font-size:19px;line-height:1.1}.brand small{display:none}.top .btn{padding:0 11px;gap:6px}.long{display:none}.short{display:inline}}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);z-index:75;background:var(--bg);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));overflow:auto;box-shadow:0 0 40px rgba(0,0,0,.18)}
+.drawer.open{transform:none}
+.dscrim{position:fixed;inset:0;z-index:74;background:rgba(30,20,12,.4)}
+.drawer h2{font-size:28px;margin:4px 10px 14px}
+.drawer .lnk{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;border:0;background:none;width:100%;text-align:left;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
+.drawer .lnk span{color:var(--soft);font-size:14px;white-space:nowrap}
+.drawer .lnk[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--gold)}
+.drawer hr{border:0;border-top:1px solid var(--line);margin:12px 6px}
+.drawer .admlink{margin-top:18px;font-size:14px;color:var(--soft);min-height:44px;font-weight:400}
+.lock{position:fixed;inset:0;z-index:90;background:rgba(30,20,12,.5);display:grid;place-items:center;padding:16px}
+.lock form{background:var(--bg);border-radius:22px;padding:24px;width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.lock h2{font-size:30px}
+.lock input{min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:22px;letter-spacing:.3em;text-align:center}
+.lock .row2{display:flex;gap:8px;justify-content:flex-end}
+</style>
+<header class="top"><div class="wrap">
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><span></span></button>
+  <a href="#" class="brand serif" style="color:inherit;text-decoration:none" id="brand">Joyas tejidas a mano<small>Piezas únicas, hechas una por una</small></a>
+  <a class="btn dark" id="waTop" href="https://wa.me/50377372794" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path id="waIco" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+</div></header>
+<div class="dscrim hide" id="dscrim"></div>
+<nav class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <h2>Categorías</h2>
+  <div id="drawerCats"></div>
+  <hr>
+  <a class="lnk" href="https://wa.me/50377372794" target="_blank" rel="noopener">Pedidos por WhatsApp<span>+503 7737-2794</span></a>
+  <a class="lnk" id="shareCat" target="_blank" rel="noopener">Compartir el catálogo</a>
+  <button class="lnk" id="copyCat" type="button">Copiar el enlace</button>
+  <button class="lnk admlink" id="admOpen" type="button">Panel de administración</button>
+</nav>
+<div class="lock hide" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT">
+  <form id="lockForm">
+    <h2 id="lockT">Panel de administración</h2>
+    <label for="lockIn" class="muted" style="font-size:15px">Escribe la contraseña para entrar.</label>
+    <input id="lockIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <p class="err" id="lockErr" style="margin:0;min-height:1.2em;color:var(--clay);font-size:14px"></p>
+    <div class="row2"><button class="btn" type="button" id="lockCancel">Cancelar</button><button class="btn dark" type="submit">Entrar</button></div>
+  </form>
+</div>
+
+<style>
+.hero{background:var(--linen)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px);text-wrap:balance}
+.hero p{max-width:46ch;margin:14px 0 0;color:var(--soft);font-size:17px}
+.trio{position:relative;height:clamp(220px,28vw,330px)}
+.trio img{position:absolute;width:46%;filter:drop-shadow(0 14px 14px rgba(60,40,20,.22))}
+.trio img:nth-child(1){left:0;top:12%;transform:rotate(-8deg)}
+.trio img:nth-child(2){left:28%;top:-4%;width:50%;z-index:2}
+.trio img:nth-child(3){right:0;top:16%;transform:rotate(9deg)}
+@media(max-width:600px){.hero{padding-block:18px 8px}.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px}.hero h1{font-size:27px}.hero p{display:none}.trio{height:130px}}
+</style>
+<section class="band hero" id="vistaCatalogo1"><div class="wrap">
+  <div>
+    <h1>Joyería tejida a mano en alambre, perlas y cristal</h1>
+    <p>Cada pieza se teje a mano, así que no hay dos iguales. Toca una joya para verla de cerca y pedirla por WhatsApp.</p>
+  </div>
+  <div class="trio" id="trio" aria-hidden="true"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters select{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.filters .count{margin-left:auto;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(14px,2vw,24px)}
+.card{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:14px 14px 16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.disc{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--card),var(--linen) 70%);display:grid;place-items:center;position:relative}
+.disc img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(60,40,20,.2))}
+.disc img.ph{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none}
+.card h3{font-size:24px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;white-space:nowrap;color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--linen);color:var(--soft)}
+.badge{position:absolute;top:6%;left:6%;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--clay);color:#fff}
+.card.sold .disc img{opacity:.5}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+@media(max-width:600px){#vistaCatalogo2{padding-top:14px}.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * max(5vw,16px)) 14px;padding:2px max(5vw,16px);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters>*{flex:none}.filters .count{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px;border-radius:16px;gap:6px}.card .row{flex-direction:column;align-items:flex-start;gap:2px}.card h3{font-size:19px}.price{font-size:20px}.card .tags{display:none}}
+</style>
+<main class="band" id="vistaCatalogo2"><div class="wrap">
+  <div class="filters" id="filters" aria-label="Filtros"></div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band foot" id="vistaCatalogo3"><div class="wrap">
+  <span>Pedidos y consultas por WhatsApp: <strong style="color:var(--ink)">+503 7737-2794</strong></span>
+  <span>Precios en dólares (USD). Piezas hechas a mano; pueden variar levemente.</span>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,20,12,.45);display:flex;justify-content:center;align-items:center;padding:16px}
+.sheet{background:var(--bg);border-radius:24px;width:min(1040px,100%);max-height:min(92vh,860px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.media{background:var(--linen);position:relative;display:flex;flex-direction:column}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.slide>img{width:100%;height:100%;object-fit:cover}
+.tilt{width:100%;height:100%;display:grid;place-items:center;perspective:900px;touch-action:pan-y;cursor:grab}
+.tilt .obj{width:74%;aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+.tilt .obj img{width:100%;height:100%;object-fit:contain}
+.tilt .glare{position:absolute;inset:0;mix-blend-mode:soft-light;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;pointer-events:none}
+.tilt .shadow{position:absolute;bottom:9%;left:22%;right:22%;height:7%;border-radius:50%;background:rgba(60,40,20,.25);filter:blur(10px)}
+.tilt.idle .obj{animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-12deg) rotateX(4deg)}50%{transform:rotateY(12deg) rotateX(-3deg)}}
+.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;background:var(--card);padding:4px 12px;border-radius:999px;color:var(--soft);white-space:nowrap}
+model-viewer{width:100%;height:100%;background:transparent}
+.thumbs{display:flex;gap:8px;padding:10px;justify-content:center}
+.thumbs button{width:56px;height:56px;border-radius:12px;border:2px solid transparent;padding:0;overflow:hidden;background:var(--card)}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .t3d{font:600 13px Figtree,sans-serif;color:var(--gold)}
+.nav{position:absolute;top:calc(50% - 50px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.nav.p{left:10px}.nav.n{right:10px}
+.info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.info h2{font-size:clamp(32px,4vw,44px)}
+.info .price{font-size:32px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:0}
+.spec dt{color:var(--soft)}.spec dd{margin:0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;z-index:3}
+.wa{background:#2a1f18;color:#f7f0e5;border:0;min-height:52px;justify-content:center;font-size:17px}
+:root[data-theme=dark] .wa{background:#f1e6d6;color:#2a1f18}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wa{background:#f1e6d6;color:#2a1f18}}
+.cta{display:flex;flex-direction:column;gap:8px}
+.cta .cp{display:none}
+@media(max-width:760px){.ov{padding:0;align-items:stretch}.sheet{grid-template-columns:1fr;border-radius:0;max-height:none;height:100%;height:100dvh}.slide{aspect-ratio:auto;height:min(100vw,56dvh)}.thumbs{padding:8px;gap:6px}.thumbs button{width:48px;height:48px}.info{padding:18px 16px 0;gap:10px}.info h2{font-size:32px}.info .price{font-size:28px}.x{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px}.cta{position:sticky;bottom:0;margin:6px -16px 0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);flex-direction:row;align-items:center}.cta .cp{display:block;font-size:24px;white-space:nowrap}.cta .wa{flex:1;min-height:50px;font-size:16px}.cta .muted{display:none}}
+@media(pointer:coarse){.nav{display:none}}
+</style>
+<div class="ov hide" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="sheet" style="position:relative">
+    <button class="x" id="dClose" type="button" aria-label="Cerrar">×</button>
+    <div class="media">
+      <div class="slides" id="slides"></div>
+      <button class="nav p" id="prev" type="button" aria-label="Anterior">‹</button>
+      <button class="nav n" id="next" type="button" aria-label="Siguiente">›</button>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="info">
+      <span class="muted" id="dCode" style="font-size:14px"></span>
+      <h2 id="dName"></h2>
+      <div class="price" id="dPrice"></div>
+      <p id="dDesc" style="margin:0;font-size:17px"></p>
+      <dl class="spec" id="dSpec"></dl>
+      <div class="cta"><span class="price cp" id="dPrice2"></span><a class="btn wa" id="dWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#waIco"/></svg><span class="long">Me interesa: escribir por WhatsApp</span><span class="short">Me interesa</span></a>
+      <span class="muted" style="font-size:13px">También puedes escribir al +503 7737-2794 y mencionar el código de la pieza.</span></div>
+      <a class="muted" id="dShare" target="_blank" rel="noopener" style="font-size:14px;color:var(--gold);min-height:44px;display:inline-flex;align-items:center">Compartir esta pieza por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.admin .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:600 32px "Cormorant Garamond",serif;white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input,.bar select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.bar input{flex:1 1 200px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.r{cursor:pointer}.tbl tr.r:hover{background:var(--linen)}
+.tbl img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:var(--linen)}
+.tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--linen);white-space:nowrap}
+.st.disponible{color:var(--ok)}.st.vendida{color:var(--clay)}.st.reservada{color:var(--gold)}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:80;font-size:15px}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 10px;padding:10px;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:0}.tbl td.im{grid-row:span 2}.tbl td:nth-child(2){grid-column:2/4;font-size:13px;color:var(--soft)}.tbl td:nth-child(3){grid-column:2/4}.tbl td.num{text-align:left}.tbl td.hm{display:none}}
+</style>
+<style>
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100dvh - 66px)}
+.side{background:var(--linen);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:66px;height:calc(100dvh - 66px);overflow:auto}
+.side h2{font-size:26px;margin:0 8px 12px}
+.side .lnk{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;text-align:left;font-weight:500;width:100%}
+.side .lnk[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--gold)}
+.side .lnk span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.side hr{border:0;border-top:1px solid var(--line);margin:10px 4px;width:auto}
+.side .btn{width:100%;justify-content:center}
+.side p{font-size:13px;color:var(--soft);margin:auto 8px 0;padding-top:16px}
+.admain{padding:clamp(18px,3vw,36px) max(4vw,16px) 40px}
+.menuBtn{display:none}
+.scrim{display:none}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}.side{position:fixed;top:0;left:0;bottom:0;height:100%;width:min(300px,84vw);z-index:70;transform:translateX(-105%);transition:transform .25s;padding-top:max(20px,env(safe-area-inset-top));box-shadow:0 0 40px rgba(0,0,0,.2)}.side.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;z-index:65;background:rgba(30,20,12,.4)}.menuBtn{display:inline-flex}}
+@media(max-width:600px){.admin .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:10px}.stat b{font-size:24px}.stat span{font-size:13px}.stat:nth-child(n+4){display:none}}
+</style>
+<section class="admin hide" id="vistaAdmin"><div class="adm">
+  <div class="scrim" id="scrim"></div>
+  <nav class="side" id="side" aria-label="Menú de administración">
+    <h2>Panel</h2>
+    <div id="sideNav"></div>
+    <hr>
+    <button class="lnk" id="navVen" type="button">Ventas del día<span id="navVenN"></span></button>
+    <hr>
+    <button class="btn dark" id="newBtn" type="button">+ Nueva joya</button>
+    <button class="lnk" id="expPub" type="button">Bajar datos para el sitio público</button>
+    <button class="lnk" id="backCat" type="button">Ver catálogo</button>
+    <button class="lnk" id="lockOut" type="button">Cerrar el panel</button>
+    <p id="syncLine">Conectando…</p>
+  </nav>
+  <div class="admain">
+  <div id="invView">
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn menuBtn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false">☰ Menú</button>
+    <h1 style="font-size:clamp(30px,4vw,44px)" id="admTitle">Inventario</h1>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Buscar por nombre, código o material" aria-label="Buscar">
+  </div>
+  <div class="scroll"><table class="tbl"><thead><tr><th></th><th>Código</th><th>Nombre</th><th class="hm">Tipo</th><th class="num">Precio</th><th>Estado</th><th class="num hm">Cant.</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note">Los cambios se guardan al momento para quien entra con su cuenta de Claude. Las personas sin cuenta ven la última versión publicada del catálogo: pídele a Claude que la actualice después de editar.</p>
+  <button class="btn hide" id="seedBtn" type="button" style="margin-top:12px">Cargar las joyas iniciales en el inventario</button>
+  </div>
+  <div id="venView" class="hide"></div>
+  </div>
+</div></section>
+
+<style>
+.ed{position:fixed;inset:0;z-index:60;background:rgba(30,20,12,.45);display:flex;justify-content:flex-end}
+.edp{background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding:20px clamp(16px,3vw,28px) 100px}
+.edp label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+.edp input,.edp select,.edp textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
+.edp textarea{min-height:130px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px}
+.chips span{background:var(--linen);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.chips span button{border:0;background:none;width:28px;height:28px;font-size:16px}
+.chips input{border:0!important;min-height:34px!important;flex:1 1 120px;width:auto!important;background:transparent!important}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ph figure{margin:0;position:relative;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--linen)}
+.ph figure.cov{border-color:var(--gold)}
+.ph img{aspect-ratio:1;object-fit:cover;width:100%}
+.ph figcaption{display:flex;justify-content:space-between}
+.ph figcaption button{border:0;background:var(--card);font-size:12px;padding:6px;flex:1}
+.edbar{position:fixed;bottom:0;right:0;width:min(560px,100%);display:flex;gap:8px;padding:12px clamp(16px,3vw,28px) max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+@media(max-width:600px){.edp{padding-top:max(16px,env(safe-area-inset-top))}.edp h2{font-size:28px!important}.edbar .btn{padding:0 14px}}
+.edbar .sp{margin-left:auto}
+.err{color:var(--clay);font-size:14px}
+</style>
+<div class="ed hide" id="editor" role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <form class="edp" id="eForm">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="eTitle" style="font-size:34px">Editar joya</h2><button class="x" style="position:static" type="button" id="eClose" aria-label="Cerrar">×</button></div>
+    <label for="eNombre">Nombre</label><input id="eNombre" required>
+    <div class="two">
+      <div><label for="eCodigo">Código</label><input id="eCodigo"></div>
+      <div><label for="eTipo">Tipo</label><input id="eTipo" list="tipos"></div>
+      <div><label for="ePrecio">Precio (USD)</label><input id="ePrecio" type="number" min="0" step="0.5" inputmode="decimal"></div>
+    </div>
+    <datalist id="tipos"><option>Aretes</option><option>Collares</option><option>Pulseras</option><option>Anillos</option><option>Conjuntos</option><option>Tobilleras</option></datalist>
+    <div class="two">
+      <div><label for="eEstado">Estado</label><select id="eEstado"><option value="disponible">Disponible</option><option value="reservada">Reservada</option><option value="vendida">Vendida</option></select></div>
+      <div><label for="eCant">Cantidad</label><input id="eCant" type="number" min="0" step="1"></div>
+      <div><label for="eOrden">Orden</label><input id="eOrden" type="number" step="1"></div>
+    </div>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px"><input id="eVis" type="checkbox" style="width:22px;min-height:22px;height:22px"> Mostrar en el catálogo público</label>
+    <label for="eMatIn">Materiales</label><div class="chips" id="eMat"><input id="eMatIn" placeholder="Escribe y presiona Enter"></div>
+    <label for="eColIn">Colores</label><div class="chips" id="eCol"><input id="eColIn" placeholder="Escribe y presiona Enter"></div>
+    <label for="eDesc">Descripción</label><textarea id="eDesc"></textarea>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn hide" type="button" id="eSuggest">Sugerir descripción</button><span class="muted" id="eSugMsg" style="font-size:14px"></span></div>
+    <label for="eNotas">Notas internas (no se muestran en el catálogo)</label><textarea id="eNotas" style="min-height:80px"></textarea>
+    <label>Fotos (la marcada en dorado es la portada)</label>
+    <div class="ph" id="ePh"></div>
+    <div style="margin-top:8px" id="upWrap"><label class="btn" style="display:inline-flex;margin:0" for="eUp">Subir fotos</label><input id="eUp" type="file" accept="image/*" multiple class="hide"><span class="muted" id="upMsg" style="font-size:14px;margin-left:8px"></span></div>
+    <label for="e3d">Modelo 3D (enlace a archivo .glb, opcional)</label><input id="e3d" placeholder="https://…/joya.glb">
+    <p class="err" id="eErr"></p>
+    <div class="edbar"><button class="btn hide" type="button" id="eDel">Eliminar</button><button class="btn sp" type="button" id="eCancel">Cancelar</button><button class="btn dark" type="submit" id="eSave">Guardar</button></div>
+  </form>
+</div>
+
+<style>
+.vhead{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.vhead h1{font-size:clamp(28px,4vw,40px)}
+.vhead p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.vbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.vbox h2{font-size:26px;margin-bottom:10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.vgrid label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.vin{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
+.vcards{display:grid;gap:10px}
+.vcard{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;width:100%;min-height:64px}
+.vcard b{display:block;font-size:17px}
+.vcard span{color:var(--soft);font-size:14px}
+.vcard .amt{font:600 24px "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
+.tabs{display:flex;gap:6px;background:var(--linen);border-radius:999px;padding:4px;margin-bottom:14px;position:sticky;top:66px;z-index:5}
+.tabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.vsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.vsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.vsum b{display:block;font:600 26px "Cormorant Garamond",serif;white-space:nowrap}
+.vsum span{font-size:13px;color:var(--soft)}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.vrows{display:grid;gap:6px}
+.vr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.vr.on{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.vr img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--linen)}
+.vr .vn{font-size:15px;line-height:1.3}
+.vr .vn b{font-weight:600}
+.vr .vn small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.step output{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.vsell{min-height:40px;padding:0 16px}
+.vmov{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.vmov time{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.vmov .m{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vmov .m.neg{color:var(--clay)}
+.vmov button{border:0;background:none;color:var(--soft);min-width:44px;min-height:40px;font-size:13px}
+.vtbl{width:100%;border-collapse:collapse;font-size:14px}
+.vtbl th{text-align:left;color:var(--soft);font-weight:600;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.vtbl td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.vtbl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--linen)}
+.pill.ab{color:var(--ok)}.pill.ce{color:var(--soft)}
+.vdlg{position:fixed;inset:0;z-index:85;background:rgba(30,20,12,.45);display:flex;align-items:flex-end;justify-content:center}
+.vdlg form{background:var(--bg);width:min(480px,100%);border-radius:22px 22px 0 0;padding:20px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+@media(min-width:700px){.vdlg{align-items:center}.vdlg form{border-radius:22px}}
+.vdlg h2{font-size:28px}
+.mchips{display:flex;gap:6px;flex-wrap:wrap}
+.mchips button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vlist pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:50vh;overflow:auto}
+@media(max-width:600px){.vsum b{font-size:22px}.tabs{top:58px}.vtbl .hm{display:none}}
+</style>
+<div class="vdlg hide" id="vdlg" role="dialog" aria-modal="true"><form id="vdlgF"></form></div>
+
+<script>
+{
+const WA = '50377372794';
+const CAT = /github\.io$/.test(location.hostname) ? 'https://cmvalencia13.github.io/joyas/' : 'https://claude.ai/artifact/AC5NhL8kZE2DcJkATSrxri';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeSrc = s => { s = String(s || ''); return (/^img[23]?\/(t\/)?[\w.-]+$/.test(s) || /^\/_blob\/[\w-]+$/.test(s) || /^https:\/\//.test(s)) ? s : ''; };
+const money = n => '$' + (Number(n) || 0).toLocaleString('es', {minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2});
+const estados = {disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida'};
+let items = [], fileItems = [], fuente = 'archivo', db = null, user = null, canEdit = false, assets = null, sample = null;
+const ui = {tipo: '', material: '', color: '', soloDisp: false};
+const sorted = () => [...items].sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99) || String(a.nombre).localeCompare(b.nombre));
+const visibles = () => sorted().filter(j => j.visible !== false);
+const isCut = p => /_cut\.webp$/.test(String(p || ''));
+const thumb = p => /^img3\/[\w.-]+$/.test(p) && !isCut(p) ? p.replace('img3/', 'img3/t/') : p;
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); };
+
+/* ---------- catálogo ---------- */
+function renderTrio() {
+  const pool = visibles().filter(j => j.estado !== 'vendida' && isCut(j.portada)), seen = new Set(), pick = [];
+  pool.forEach(j => { if (pick.length < 3 && !seen.has(j.tipo)) { seen.add(j.tipo); pick.push(j); } });
+  pool.forEach(j => { if (pick.length < 3 && !pick.includes(j)) pick.push(j); });
+  $('trio').innerHTML = pick.map(j => `<img src="${esc(safeSrc(j.portada || j.fotos?.[0]))}" alt="">`).join('');
+}
+function uniq(key) { const s = new Set(); items.forEach(j => (Array.isArray(j[key]) ? j[key] : [j[key]]).forEach(v => v && s.add(v))); return [...s].sort((a, b) => a.localeCompare(b)); }
+function renderFilters() {
+  const tipos = uniq('tipo');
+  $('filters').innerHTML =
+    [['', 'Todas'], ...tipos.map(t => [t, t])].map(([v, l]) => `<button class="chip" type="button" data-t="${esc(v)}" aria-pressed="${ui.tipo === v}">${esc(l)}</button>`).join('') +
+    `<select id="fMat" aria-label="Material"><option value="">Cualquier material</option>${uniq('materiales').map(m => `<option ${ui.material === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>` +
+    `<select id="fCol" aria-label="Color"><option value="">Cualquier color</option>${uniq('colores').map(m => `<option ${ui.color === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>` +
+    `<button class="chip" type="button" id="fDisp" aria-pressed="${ui.soloDisp}">Solo disponibles</button><span class="count" id="count"></span>`;
+}
+function renderGrid() {
+  const list = visibles().filter(j => (!ui.tipo || j.tipo === ui.tipo) && (!ui.material || j.materiales?.includes(ui.material)) && (!ui.color || j.colores?.includes(ui.color)) && (!ui.soloDisp || j.estado === 'disponible'));
+  $('count').textContent = list.length === 1 ? '1 pieza' : list.length + ' piezas';
+  $('grid').innerHTML = list.length ? list.map(j => `<button class="card ${j.estado === 'vendida' ? 'sold' : ''}" type="button" data-id="${esc(j.id)}">
+    <div class="disc">${j.estado !== 'disponible' ? `<span class="badge">${esc(estados[j.estado] || j.estado)}</span>` : ''}<img class="${isCut(j.portada) ? '' : 'ph'}" src="${esc(safeSrc(thumb(j.portada || j.fotos?.[0])))}" alt="${esc(j.nombre)}" loading="lazy"></div>
+    <div class="row"><h3>${esc(j.nombre)}</h3><span class="price">${money(j.precio)}</span></div>
+    <div class="tags">${(j.materiales || []).slice(0, 3).map(m => `<span class="tag">${esc(m)}</span>`).join('')}</div></button>`).join('')
+    : '<p class="empty">No hay piezas con esos filtros.</p>';
+}
+function renderCatalog() { renderTrio(); renderFilters(); renderGrid(); }
+$('filters').addEventListener('click', e => {
+  const c = e.target.closest('[data-t]'); if (c) { ui.tipo = c.dataset.t; renderFilters(); renderGrid(); }
+  if (e.target.id === 'fDisp') { ui.soloDisp = !ui.soloDisp; renderFilters(); renderGrid(); }
+});
+$('filters').addEventListener('change', e => { if (e.target.id === 'fMat') ui.material = e.target.value; if (e.target.id === 'fCol') ui.color = e.target.value; renderGrid(); });
+$('grid').addEventListener('click', e => { const c = e.target.closest('[data-id]'); if (c) location.hash = c.dataset.id; });
+
+/* ---------- detalle ---------- */
+let mvLoaded = false, cur = null;
+function loadMV() { if (mvLoaded) return; mvLoaded = true; const s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.append(s); }
+function openDetail(j) {
+  cur = j;
+  const fotos = (j.fotos || []).map(safeSrc).filter(Boolean);
+  const cut = isCut(j.portada) ? safeSrc(j.portada) : '';
+  const m3d = safeSrc(j.modelo3d);
+  const slides = [];
+  if (m3d) { loadMV(); slides.push(`<div class="slide"><model-viewer src="${esc(m3d)}" camera-controls auto-rotate shadow-intensity="0.6" exposure="1.1" alt="Modelo 3D de ${esc(j.nombre)}"></model-viewer><span class="hint">Gira con el dedo</span></div>`); }
+  if (cut) slides.push(`<div class="slide"><div class="tilt idle" id="tilt"><div class="shadow"></div><div class="obj" id="obj"><img src="${esc(cut)}" alt="${esc(j.nombre)}"><div class="glare" id="glare" style="-webkit-mask-image:url('${esc(cut)}');mask-image:url('${esc(cut)}')"></div></div></div><span class="hint">Mueve el dedo o el mouse para inclinarla</span></div>`);
+  fotos.forEach((f, i) => slides.push(`<div class="slide"><img src="${esc(f)}" alt="${esc(j.nombre)}, foto ${i + 1}" loading="lazy"></div>`));
+  $('slides').innerHTML = slides.join('');
+  const th = [];
+  if (m3d) th.push('<span class="t3d">3D</span>');
+  if (cut) th.push(`<img src="${esc(cut)}" alt="">`);
+  fotos.forEach(f => th.push(`<img src="${esc(f)}" alt="">`));
+  $('thumbs').innerHTML = th.map((t, i) => `<button type="button" data-i="${i}" aria-label="Ver imagen ${i + 1}" aria-current="${i === 0}">${t}</button>`).join('');
+  $('dCode').textContent = [j.codigo, j.tipo].filter(Boolean).join(' · ');
+  $('dName').textContent = j.nombre;
+  $('dPrice').textContent = money(j.precio) + (j.estado !== 'disponible' ? ' · ' + (estados[j.estado] || '') : '');
+  $('dPrice2').textContent = money(j.precio);
+  $('dDesc').textContent = j.descripcion || '';
+  const spec = [['Materiales', (j.materiales || []).join(', ')], ['Colores', (j.colores || []).join(', ')], ['Disponibles', j.estado === 'vendida' ? '0' : String(j.cantidad ?? 1)]].filter(r => r[1]);
+  $('dSpec').innerHTML = spec.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const msg = `Hola, me interesa la pieza "${j.nombre}"${j.codigo ? ' (' + j.codigo + ')' : ''} de ${money(j.precio)}. ¿Está disponible?`;
+  $('dWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $('dShare').href = 'https://wa.me/?text=' + encodeURIComponent(`Mira esta pieza: ${j.nombre} (${money(j.precio)}) ${CAT}#${j.id}`);
+  $('detail').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('slides').scrollLeft = 0; bindTilt(); $('dClose').focus();
+}
+function closeDetail() { $('detail').classList.add('hide'); document.body.style.overflow = ''; if (location.hash && location.hash !== '#admin') history.replaceState(null, '', location.pathname + location.search); }
+function bindTilt() {
+  const t = $('tilt'); if (!t) return;
+  let timer;
+  const move = (x, y) => {
+    const r = t.getBoundingClientRect(); const px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5;
+    t.classList.remove('idle'); $('obj').style.transform = `rotateY(${px * 34}deg) rotateX(${-py * 26}deg)`;
+    $('glare').style.background = `radial-gradient(circle at ${(px + .5) * 100}% ${(py + .5) * 100}%, rgba(255,255,255,.95), rgba(255,255,255,0) 55%)`;
+    clearTimeout(timer); timer = setTimeout(() => { t.classList.add('idle'); $('obj').style.transform = ''; $('glare').style.background = ''; }, 2500);
+  };
+  t.addEventListener('pointermove', e => move(e.clientX, e.clientY));
+  t.addEventListener('touchmove', e => { const p = e.touches[0]; if (p) move(p.clientX, p.clientY); }, {passive: true});
+}
+const go = d => { const s = $('slides'); s.scrollTo({left: s.scrollLeft + d * s.clientWidth, behavior: 'smooth'}); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const s = $('slides'); s.scrollTo({left: b.dataset.i * s.clientWidth, behavior: 'smooth'}); } });
+$('slides').addEventListener('scroll', () => { const s = $('slides'); const i = Math.round(s.scrollLeft / s.clientWidth); $('thumbs').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i)); }, {passive: true});
+$('dClose').onclick = closeDetail;
+$('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('lock').classList.contains('hide')) { closeLock(); return; }
+  if (e.key === 'Escape' && $('drawer').classList.contains('open')) { drawer(false); return; }
+  if (!$('editor').classList.contains('hide')) { if (e.key === 'Escape') closeEditor(); return; }
+  if ($('detail').classList.contains('hide')) return;
+  if (e.key === 'Escape') closeDetail(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
+});
+
+/* ---------- vistas por hash ---------- */
+/* ---------- acceso al panel ---------- */
+const CLAVE = 'd9afb58e0dd19a9c40a4176d506019cac5196c9dae2a5852475f07bf9bb54587';
+let abierto = false;
+try { abierto = sessionStorage.getItem('panel') === CLAVE; } catch {}
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function openLock() { drawer(false); $('lockErr').textContent = ''; $('lockIn').value = ''; $('lock').classList.remove('hide'); $('lockIn').focus(); }
+const closeLock = () => $('lock').classList.add('hide');
+$('admOpen').onclick = () => { if (abierto) { drawer(false); location.hash = 'admin'; } else openLock(); };
+$('lockCancel').onclick = closeLock;
+$('lock').addEventListener('click', e => { if (e.target.id === 'lock') closeLock(); });
+$('lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (await sha($('lockIn').value.trim()) === CLAVE) {
+    abierto = true; try { sessionStorage.setItem('panel', CLAVE); } catch {}
+    closeLock(); location.hash = 'admin'; route();
+  } else { $('lockErr').textContent = 'Contraseña incorrecta.'; $('lockIn').select(); }
+});
+$('lockOut').onclick = () => { abierto = false; try { sessionStorage.removeItem('panel'); } catch {} menu(false); location.hash = ''; };
+
+/* ---------- menú lateral del catálogo ---------- */
+function drawer(open) { $('drawer').classList.toggle('open', open); $('dscrim').classList.toggle('hide', !open); $('drawer').setAttribute('aria-hidden', !open); $('burger').setAttribute('aria-expanded', open); if (open) renderDrawer(); }
+function renderDrawer() {
+  const tipos = uniq('tipo');
+  const vis = visibles();
+  $('drawerCats').innerHTML = [['', 'Todas las joyas', vis.length], ...tipos.map(t => [t, t, vis.filter(j => j.tipo === t).length])]
+    .map(([v, l, n]) => `<button class="lnk" type="button" data-cat="${esc(v)}" aria-current="${ui.tipo === v}">${esc(l)}<span>${n}</span></button>`).join('');
+}
+$('burger').onclick = () => drawer(true);
+$('shareCat').href = 'https://wa.me/?text=' + encodeURIComponent('Mira este catálogo de joyas hechas a mano: ' + CAT);
+$('copyCat').onclick = async () => { try { await navigator.clipboard.writeText(CAT); toast('Enlace copiado'); } catch { toast(CAT); } };
+$('dscrim').onclick = () => drawer(false);
+$('drawerCats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  ui.tipo = b.dataset.cat; drawer(false);
+  if (location.hash) location.hash = '';
+  renderFilters(); renderGrid(); $('vistaCatalogo2').scrollIntoView({behavior: 'smooth'});
+  const on = $('filters').querySelector('[aria-pressed=true]'); if (on) $('filters').scrollLeft = on.offsetLeft - 16;
+});
+
+function route() {
+  const h = location.hash.slice(1);
+  const admin = h === 'admin' && abierto;
+  if (h === 'admin' && !abierto) { history.replaceState(null, '', location.pathname + location.search); openLock(); }
+  ['vistaCatalogo1', 'vistaCatalogo2', 'vistaCatalogo3'].forEach(id => $(id).classList.toggle('hide', admin));
+  $('vistaAdmin').classList.toggle('hide', !admin);
+  $('burger').classList.toggle('hide', admin);
+  if (admin) { $('detail').classList.add('hide'); document.body.style.overflow = ''; scrollTo(0, 0); if (admView === 'ven') renderVentas(); else renderAdmin(); return; }
+  const j = items.find(x => x.id === h);
+  if (j) openDetail(j); else if (!$('detail').classList.contains('hide')) closeDetail();
+}
+addEventListener('hashchange', route);
+$('backCat').onclick = () => { menu(false); location.hash = ''; };
+
+/* ---------- admin ---------- */
+function renderAdmin() {
+  const list = sorted();
+  const disp = list.filter(j => j.estado === 'disponible');
+  const valor = disp.reduce((s, j) => s + (Number(j.precio) || 0) * (Number(j.cantidad) || 1), 0);
+  const vend = list.filter(j => j.estado === 'vendida');
+  $('stats').innerHTML = [[list.length, 'piezas en total'], [disp.length, 'disponibles'], [list.filter(j => j.estado === 'reservada').length, 'reservadas'], [vend.length, 'vendidas'], [money(valor), 'valor de lo disponible']]
+    .map(([a, b]) => `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  const cnt = e => e ? list.filter(j => j.estado === e).length : list.length;
+  $('sideNav').innerHTML = [['', 'Todo el inventario'], ['disponible', 'Disponibles'], ['reservada', 'Reservadas'], ['vendida', 'Vendidas']]
+    .map(([e, l]) => `<button class="lnk" type="button" data-e="${e}" aria-current="${admEstado === e}">${l}<span>${cnt(e)}</span></button>`).join('');
+  $('admTitle').textContent = admEstado ? (estados[admEstado] + 's') : 'Inventario';
+  const q = $('q').value.trim().toLowerCase(), fe = admEstado;
+  const rows = list.filter(j => (!fe || j.estado === fe) && (!q || [j.nombre, j.codigo, j.tipo, ...(j.materiales || []), ...(j.colores || [])].join(' ').toLowerCase().includes(q)));
+  $('rows').innerHTML = rows.map(j => `<tr class="r" data-id="${esc(j.id)}" tabindex="0"><td class="im"><img src="${esc(safeSrc(thumb(j.portada || j.fotos?.[0])))}" alt=""></td><td>${esc(j.codigo)}</td><td><strong>${esc(j.nombre)}</strong>${j.visible === false ? ' <span class="st">Oculta</span>' : ''}</td><td class="hm">${esc(j.tipo)}</td><td class="num">${money(j.precio)}</td><td><span class="st ${esc(j.estado)}">${esc(estados[j.estado] || j.estado)}</span></td><td class="num hm">${esc(j.cantidad ?? 1)}</td></tr>`).join('')
+    || '<tr><td colspan="7" class="empty">Sin resultados.</td></tr>';
+  $('syncLine').textContent = !db ? 'Solo lectura: para guardar, abre el catálogo con la cuenta de Claude dueña.' : !canEdit ? 'Solo lectura: esta cuenta de Claude no puede guardar cambios.' : fuente === 'db' ? 'Inventario en línea: los cambios se guardan al momento.' : 'El inventario en línea está vacío; se muestra el catálogo publicado.';
+  $('seedBtn').classList.toggle('hide', !(db && fuente !== 'db' && fileItems.length));
+}
+let admEstado = '';
+const menu = open => { $('side').classList.toggle('open', open); $('scrim').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); };
+$('menuBtn').onclick = () => menu(true); $('scrim').onclick = () => menu(false);
+$('sideNav').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) { admEstado = b.dataset.e; showView('inv'); } });
+$('q').addEventListener('input', renderAdmin);
+$('rows').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) openEditor(items.find(j => j.id === r.dataset.id)); });
+$('rows').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('[data-id]'); if (r) openEditor(items.find(j => j.id === r.dataset.id)); } });
+$('newBtn').onclick = () => { menu(false); openEditor(null); };
+$('seedBtn').onclick = async () => {
+  $('seedBtn').disabled = true;
+  try { for (const j of fileItems) await db.collection('joyas').doc(j.id).set(j); toast('Joyas cargadas en el inventario'); }
+  catch (e) { toast('No se pudo guardar: ' + (e.message || 'error')); }
+  $('seedBtn').disabled = false;
+};
+
+/* ---------- editor ---------- */
+let ed = null, chips = {mat: [], col: []}, fotos = [], portada = '', delArmed = false;
+function chipRender(k) {
+  const box = $(k === 'mat' ? 'eMat' : 'eCol'), inp = $(k === 'mat' ? 'eMatIn' : 'eColIn');
+  box.querySelectorAll('span').forEach(s => s.remove());
+  chips[k].forEach((v, i) => { const s = document.createElement('span'); s.textContent = v; const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar ' + v); b.onclick = () => { chips[k].splice(i, 1); chipRender(k); }; s.append(b); box.insertBefore(s, inp); });
+}
+['mat', 'col'].forEach(k => {
+  const inp = $(k === 'mat' ? 'eMatIn' : 'eColIn');
+  const add = () => { const v = inp.value.trim().replace(/,$/, ''); if (v && !chips[k].includes(v)) chips[k].push(v); inp.value = ''; chipRender(k); };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); } if (e.key === 'Backspace' && !inp.value && chips[k].length) { chips[k].pop(); chipRender(k); } });
+  inp.addEventListener('blur', add);
+});
+function phRender() {
+  $('ePh').innerHTML = fotos.map((f, i) => `<figure class="${f === portada ? 'cov' : ''}"><img src="${esc(safeSrc(f))}" alt="Foto ${i + 1}"><figcaption><button type="button" data-c="${i}">Portada</button><button type="button" data-r="${i}">Quitar</button></figcaption></figure>`).join('')
+    + (portada && !fotos.includes(portada) ? `<figure class="cov"><img src="${esc(safeSrc(portada))}" alt="Portada recortada" style="object-fit:contain"><figcaption><button type="button" disabled>Portada recortada</button></figcaption></figure>` : '');
+}
+$('ePh').addEventListener('click', e => {
+  const c = e.target.dataset.c, r = e.target.dataset.r;
+  if (c != null) portada = fotos[c];
+  if (r != null) { const [x] = fotos.splice(r, 1); if (x === portada) portada = fotos[0] || ''; }
+  phRender();
+});
+function openEditor(j) {
+  ed = j; delArmed = false;
+  $('eTitle').textContent = j ? 'Editar joya' : 'Nueva joya';
+  $('eNombre').value = j?.nombre || ''; $('eCodigo').value = j?.codigo || ''; $('eTipo').value = j?.tipo || '';
+  $('eVis').checked = j ? j.visible !== false : true;
+  $('ePrecio').value = j?.precio ?? ''; $('eEstado').value = j?.estado || 'disponible'; $('eCant').value = j?.cantidad ?? 1;
+  $('eOrden').value = j?.orden ?? (items.length + 1); $('eDesc').value = j?.descripcion || ''; $('eNotas').value = j?.notas || ''; $('e3d').value = j?.modelo3d || '';
+  chips = {mat: [...(j?.materiales || [])], col: [...(j?.colores || [])]}; chipRender('mat'); chipRender('col');
+  fotos = [...(j?.fotos || [])]; portada = j?.portada || fotos[0] || ''; phRender();
+  $('eErr').textContent = ''; $('eSugMsg').textContent = ''; $('upMsg').textContent = '';
+  $('eDel').classList.toggle('hide', !j); $('eDel').textContent = 'Eliminar';
+  $('upWrap').classList.toggle('hide', !assets); $('eSuggest').classList.toggle('hide', !sample);
+  $('eSave').disabled = !db;
+  if (!db) $('eErr').textContent = 'Para guardar cambios hay que abrir el catálogo con la cuenta de Claude dueña del catálogo.';
+  else if (!canEdit) $('eErr').textContent = 'Esta cuenta solo puede ver. Para guardar, abre el catálogo con la cuenta de Claude dueña del catálogo.';
+  $('editor').classList.remove('hide'); $('eNombre').focus();
+}
+function closeEditor() { $('editor').classList.add('hide'); }
+$('eClose').onclick = closeEditor; $('eCancel').onclick = closeEditor;
+$('editor').addEventListener('click', e => { if (e.target.id === 'editor') closeEditor(); });
+$('eForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!db) return;
+  ['mat', 'col'].forEach(k => { const inp = $(k === 'mat' ? 'eMatIn' : 'eColIn'); if (inp.value.trim()) { chips[k].push(inp.value.trim()); inp.value = ''; } });
+  const id = ed?.id || 'j' + Date.now().toString(36);
+  const doc = {id, codigo: $('eCodigo').value.trim(), nombre: $('eNombre').value.trim(), tipo: $('eTipo').value.trim(), precio: Number($('ePrecio').value) || 0,
+    estado: $('eEstado').value, cantidad: Math.max(0, parseInt($('eCant').value) || 0), orden: Number($('eOrden').value) || 99,
+    materiales: chips.mat, colores: chips.col, descripcion: $('eDesc').value.trim(), notas: $('eNotas').value.trim(),
+    fotos, portada: portada || fotos[0] || '', modelo3d: safeSrc($('e3d').value.trim()), visible: $('eVis').checked};
+  if ($('e3d').value.trim() && !doc.modelo3d) { $('eErr').textContent = 'El enlace del modelo 3D debe empezar con https://'; return; }
+  $('eSave').disabled = true; $('eErr').textContent = '';
+  try { await db.collection('joyas').doc(id).set(doc); closeEditor(); toast('Guardado'); }
+  catch (err) { $('eErr').textContent = 'No se pudo guardar: ' + (err.message || 'error'); }
+  $('eSave').disabled = false;
+});
+$('eDel').onclick = async () => {
+  if (!delArmed) { delArmed = true; $('eDel').textContent = 'Toca otra vez para eliminar'; return; }
+  try { await db.collection('joyas').doc(ed.id).delete(); closeEditor(); toast('Joya eliminada'); }
+  catch (err) { $('eErr').textContent = 'No se pudo eliminar: ' + (err.message || 'error'); }
+};
+$('eUp').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for (const [i, f] of files.entries()) {
+    $('upMsg').textContent = `Subiendo ${i + 1} de ${files.length}…`;
+    try { const r = await assets.upload(f); fotos.push('/_blob/' + r.id); if (!portada) portada = fotos[0]; phRender(); }
+    catch (err) { $('upMsg').textContent = 'No se pudo subir ' + f.name; return; }
+  }
+  $('upMsg').textContent = files.length ? 'Listo' : '';
+});
+$('eSuggest').onclick = async () => {
+  $('eSuggest').disabled = true; $('eSugMsg').textContent = 'Escribiendo…';
+  const datos = `Nombre: ${$('eNombre').value}\nTipo: ${$('eTipo').value}\nMateriales: ${chips.mat.join(', ')}\nColores: ${chips.col.join(', ')}\nNotas: ${$('eNotas').value}`;
+  const prompt = `Escribe la descripción de venta de una joya hecha a mano para un catálogo en español (El Salvador). Tono cálido y elegante, 2 oraciones, máximo 50 palabras, sin exagerar ni inventar materiales que no estén en los datos o en la foto, sin emojis ni signos de exclamación. Responde solo con la descripción.\n\n${datos}`;
+  const opts = {modelTier: 'default', onText: ({text}) => { $('eDesc').value = text; }};
+  try {
+    const src = safeSrc(portada || fotos[0]);
+    const lim = sample.limits ? await sample.limits() : null;
+    if (src && lim?.images) { const b = await (await fetch(src)).blob(); opts.images = [b]; }
+    const r = await sample(prompt, opts); $('eDesc').value = r.text.trim(); $('eSugMsg').textContent = 'Revisa y ajusta antes de guardar.';
+  } catch (err) { $('eSugMsg').textContent = err.code === 'rate_limited' ? 'Espera un momento e intenta de nuevo.' : 'No se pudo sugerir ahora.'; if (err.code === 'not_granted') $('eSuggest').classList.add('hide'); }
+  $('eSuggest').disabled = false;
+};
+
+
+/* ---------- ventas del día ---------- */
+let admView = 'inv', ferias = [], fid = null, movs = [], venTab = 'preparar', prepQ = '', venQ = '', unsubMovs = null, saveT = null, cierre = null;
+let downloads = null;
+const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fFecha = s => { const [y, m, d] = String(s || '').split('-').map(Number); if (!y) return ''; const t = new Date(y, m - 1, d).toLocaleDateString('es', {weekday: 'long', day: 'numeric', month: 'long'}); return t.charAt(0).toUpperCase() + t.slice(1); };
+const hora = t => new Date(t).toLocaleTimeString('es', {hour: '2-digit', minute: '2-digit'});
+const feria = () => ferias.find(f => f.id === fid) || null;
+const byCode = (a, b) => String(a.codigo).localeCompare(String(b.codigo), 'es', {numeric: true});
+const METODOS = [['efectivo', 'Efectivo'], ['transferencia', 'Transferencia'], ['tarjeta', 'Tarjeta']];
+
+function showView(v) {
+  admView = v; menu(false);
+  $('invView').classList.toggle('hide', v !== 'inv'); $('venView').classList.toggle('hide', v !== 'ven');
+  $('navVen').setAttribute('aria-current', v === 'ven');
+  scrollTo(0, 0);
+  if (v === 'ven') renderVentas(); else renderAdmin();
+}
+$('navVen').onclick = () => showView('ven');
+$('expPub').onclick = async () => {
+  const txt = JSON.stringify(sorted(), null, 1);
+  const blob = new Blob([txt], {type: 'application/json'});
+  if (downloads) { try { await downloads.save({filename: 'data.json', data: blob}); toast('Descargado: súbelo al sitio público'); return; } catch {} }
+  try { await navigator.clipboard.writeText(txt); toast('Datos copiados'); } catch { toast('No se pudo descargar'); }
+};
+
+function calc() {
+  const f = feria(); const llevo = f?.items || {};
+  const vend = {}; let ventas = 0, gastos = 0, unidades = 0; const porMetodo = {};
+  movs.forEach(m => {
+    if (m.tipo === 'venta') { vend[m.jid] = (vend[m.jid] || 0) + (m.cant || 0); ventas += m.total || 0; unidades += m.cant || 0; porMetodo[m.metodo] = (porMetodo[m.metodo] || 0) + (m.total || 0); }
+    else if (m.tipo === 'gasto') gastos += m.monto || 0;
+  });
+  const llevados = Object.entries(llevo).filter(([, n]) => n > 0);
+  const valor = llevados.reduce((s, [id, n]) => s + (Number(items.find(j => j.id === id)?.precio) || 0) * n, 0);
+  return {llevo, vend, ventas, gastos, unidades, porMetodo, piezas: llevados.length, uds: llevados.reduce((s, [, n]) => s + n, 0), valor};
+}
+
+function renderVentas() {
+  const v = $('venView');
+  const head = (t, sub, back) => `<div class="vhead">${back ? '<button class="btn" type="button" data-act="back">← Ventas</button>' : '<button class="btn menuBtn" type="button" data-act="menu">☰ Menú</button>'}<div><h1>${esc(t)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div>`;
+  if (!db) { v.innerHTML = head('Ventas del día') + '<div class="vbox">Para preparar y registrar ventas, abre el catálogo desde Claude con la cuenta dueña.</div>'; return; }
+  const f = feria();
+  if (!f) {
+    const list = [...ferias].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || (b.creada || 0) - (a.creada || 0));
+    v.innerHTML = head('Ventas del día', 'Prepara lo que llevas, registra lo que vendes y cierra el día.') +
+      `<form class="vbox" id="vNew"><h2>Nueva venta</h2><div class="vgrid">
+        <div><label for="vFecha">Fecha</label><input class="vin" id="vFecha" type="date" value="${hoy()}" required></div>
+        <div><label for="vLugar">Lugar</label><input class="vin" id="vLugar" placeholder="Ej. Feria del centro" required></div>
+        <div><label for="vPuesto">Costo del puesto (USD)</label><input class="vin" id="vPuesto" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></div>
+        <div><button class="btn dark" type="submit" style="width:100%;justify-content:center">Empezar</button></div></div></form>` +
+      (list.length ? `<div class="vcards">${list.map(x => `<button class="vcard" type="button" data-feria="${esc(x.id)}"><div><b>${esc(fFecha(x.fecha))}</b><span>${esc(x.lugar || '')} · <span class="pill ${x.estado === 'cerrada' ? 'ce' : 'ab'}">${x.estado === 'cerrada' ? 'Cerrada' : 'En curso'}</span></span></div><div class="amt">${x.resumen ? money(x.resumen.ventas) : ''}</div></button>`).join('')}</div>` : '<p class="muted">Todavía no hay ventas registradas.</p>');
+    return;
+  }
+  const c = calc(); const cerrada = f.estado === 'cerrada';
+  let body = `<div class="tabs" role="tablist">${[['preparar', 'Preparar'], ['vender', 'Vender'], ['cuentas', 'Cuentas']].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${venTab === k}">${l}</button>`).join('')}</div>`;
+  if (venTab === 'preparar') {
+    const pool = items.filter(j => ((j.cantidad ?? 1) > 0 && j.estado !== 'vendida') || c.llevo[j.id]).sort(byCode);
+    const q = prepQ.toLowerCase();
+    const rows = pool.filter(j => !q || [j.codigo, j.nombre, j.tipo].join(' ').toLowerCase().includes(q));
+    body += `<div class="vsum"><div><b>${c.piezas}</b><span>piezas distintas</span></div><div><b>${c.uds}</b><span>unidades</span></div><div><b>${money(c.valor)}</b><span>valor a precio</span></div></div>
+      <div class="vbtns">${cerrada ? '' : '<button class="btn" type="button" data-act="all">Llevar todo</button><button class="btn" type="button" data-act="none">Quitar todo</button>'}
+      <button class="btn dark" type="button" data-act="pdf">Lista en PDF</button><button class="btn" type="button" data-act="copy">Copiar lista</button></div>
+      <input class="vin" id="vPrepQ" type="search" placeholder="Buscar por código o nombre" value="${esc(prepQ)}" style="margin-bottom:10px">
+      <div class="vrows">${rows.map(j => { const n = c.llevo[j.id] || 0, max = j.cantidad ?? 1; return `<div class="vr ${n ? 'on' : ''}"><img src="${esc(safeSrc(thumb(j.portada || j.fotos?.[0])))}" alt="" loading="lazy"><div class="vn"><b>${esc(j.codigo)}</b> ${esc(j.nombre)}<small>${money(j.precio)} · hay ${max}</small></div><div class="step">${cerrada ? `<output>${n}</output>` : `<button type="button" data-dec="${esc(j.id)}" aria-label="Menos">−</button><output>${n}</output><button type="button" data-inc="${esc(j.id)}" aria-label="Más">+</button>`}</div></div>`; }).join('') || '<p class="muted">Sin resultados.</p>'}</div>`;
+  } else if (venTab === 'vender') {
+    const llev = items.filter(j => c.llevo[j.id]).sort(byCode);
+    const q = venQ.toLowerCase();
+    body += `<div class="vsum"><div><b>${money(c.ventas)}</b><span>vendido</span></div><div><b>${c.unidades}</b><span>piezas vendidas</span></div><div><b>${money(c.gastos)}</b><span>gastos</span></div></div>
+      <div class="vbtns"><button class="btn" type="button" data-act="gasto">+ Registrar gasto</button></div>
+      ${llev.length ? `<input class="vin" id="vVenQ" type="search" placeholder="Buscar por código o nombre" value="${esc(venQ)}" style="margin-bottom:10px">` : '<div class="vbox">Primero elige en <b>Preparar</b> qué piezas llevas.</div>'}
+      <div class="vrows">${llev.filter(j => !q || [j.codigo, j.nombre].join(' ').toLowerCase().includes(q)).map(j => { const n = c.llevo[j.id], s = c.vend[j.id] || 0, r = n - s; return `<div class="vr ${s ? 'on' : ''}"><img src="${esc(safeSrc(thumb(j.portada || j.fotos?.[0])))}" alt="" loading="lazy"><div class="vn"><b>${esc(j.codigo)}</b> ${esc(j.nombre)}<small>${money(j.precio)} · quedan ${r} de ${n}</small></div><button class="btn ${r > 0 ? 'dark' : ''} vsell" type="button" data-sell="${esc(j.id)}" ${r > 0 && !cerrada ? '' : 'disabled'}>${r > 0 ? 'Vender' : 'Agotada'}</button></div>`; }).join('')}</div>
+      <h2 class="serif" style="font-size:26px;margin:22px 0 6px">Movimientos</h2>
+      <div>${[...movs].sort((a, b) => b.t - a.t).map(m => `<div class="vmov"><time>${hora(m.t)}</time><div>${m.tipo === 'venta' ? `${esc(m.codigo)} ${esc(m.nombre)}${m.cant > 1 ? ' ×' + m.cant : ''} <span class="muted" style="font-size:13px">· ${esc((METODOS.find(x => x[0] === m.metodo) || [, m.metodo])[1])}</span>` : `Gasto: ${esc(m.concepto)}`}</div><span class="m ${m.tipo === 'gasto' ? 'neg' : ''}">${m.tipo === 'gasto' ? '−' + money(m.monto) : money(m.total)}</span>${cerrada ? '<span></span>' : `<button type="button" data-del="${esc(m.id)}">Borrar</button>`}</div>`).join('') || '<p class="muted">Aún no hay ventas ni gastos.</p>'}</div>`;
+  } else {
+    const llev = items.filter(j => c.llevo[j.id] || c.vend[j.id]).sort(byCode);
+    const gan = c.ventas - c.gastos;
+    body += `<div class="vsum"><div><b>${money(c.ventas)}</b><span>ventas</span></div><div><b>${money(c.gastos)}</b><span>gastos</span></div><div><b style="color:${gan >= 0 ? 'var(--ok)' : 'var(--clay)'}">${money(gan)}</b><span>ganancia del día</span></div></div>
+      <div class="vbox"><h2>Cobros</h2>${METODOS.map(([k, l]) => `<div class="vmov" style="grid-template-columns:1fr auto"><span>${l}</span><span class="m">${money(c.porMetodo[k] || 0)}</span></div>`).join('')}
+      ${movs.filter(m => m.tipo === 'gasto').map(m => `<div class="vmov" style="grid-template-columns:1fr auto"><span>Gasto: ${esc(m.concepto)}</span><span class="m neg">−${money(m.monto)}</span></div>`).join('')}</div>
+      <div class="vbox" style="overflow-x:auto"><h2>Piezas</h2><table class="vtbl"><thead><tr><th>Código</th><th class="hm">Pieza</th><th class="n">Llevó</th><th class="n">Vendió</th><th class="n">Quedó</th><th class="n">Total</th></tr></thead><tbody>
+      ${llev.map(j => { const n = c.llevo[j.id] || 0, s = c.vend[j.id] || 0; const t = movs.filter(m => m.tipo === 'venta' && m.jid === j.id).reduce((a, m) => a + m.total, 0); return `<tr><td>${esc(j.codigo)}</td><td class="hm">${esc(j.nombre)}</td><td class="n">${n}</td><td class="n">${s}</td><td class="n">${Math.max(0, n - s)}</td><td class="n">${s ? money(t) : ''}</td></tr>`; }).join('')}
+      </tbody></table></div>`;
+    if (cerrada) body += `<div class="vbox">Día cerrado. El inventario ya se actualizó con lo vendido.</div>`;
+    else {
+      const agot = llev.filter(j => c.vend[j.id] && (j.cantidad ?? 1) - c.vend[j.id] <= 0);
+      if (!cierre) body += `<div class="vbox"><h2>Cerrar el día</h2><p style="margin:0 0 12px">Descuenta del inventario las ${c.unidades} piezas vendidas. Las que se agoten quedan como vendidas.</p><button class="btn dark" type="button" data-act="cierre">Cerrar el día</button></div>`;
+      else body += `<div class="vbox"><h2>Cerrar el día</h2>${agot.length ? `<p style="margin:0 0 8px">Estas piezas se agotan. Marca las que quieres <b>ocultar del catálogo</b> (si no se van a volver a hacer):</p>${agot.map(j => `<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-hide="${esc(j.id)}" ${cierre.has(j.id) ? 'checked' : ''} style="width:22px;height:22px"> ${esc(j.codigo)} ${esc(j.nombre)}</label>`).join('')}` : '<p>Ninguna pieza se agota.</p>'}
+        <div class="vbtns" style="margin-top:12px"><button class="btn" type="button" data-act="cierreNo">Cancelar</button><button class="btn dark" type="button" data-act="cierreSi">Confirmar y actualizar inventario</button></div></div>`;
+    }
+  }
+  v.innerHTML = head(fFecha(f.fecha), (f.lugar || '') + (cerrada ? ' · Cerrada' : ''), true) + body;
+}
+
+function openFeria(id) {
+  fid = id; movs = []; venTab = 'preparar'; prepQ = ''; venQ = ''; cierre = null;
+  if (unsubMovs) { try { unsubMovs(); } catch {} unsubMovs = null; }
+  if (id) unsubMovs = db.collection('ferias/' + id + '/movs').onSnapshot(s => { if (fid !== id) return; movs = s.docs.map(d => ({...d.data()})); if (admView === 'ven') renderVentas(); }, () => {});
+  renderVentas(); scrollTo(0, 0);
+}
+function guardarItems(f) {
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => { try { await db.collection('ferias').doc(f.id).set(f); } catch (e) { toast('No se pudo guardar: ' + (e.message || 'error')); } }, 500);
+}
+function setLlevo(id, n) {
+  const f = feria(); if (!f || f.estado === 'cerrada') return;
+  const j = items.find(x => x.id === id); const max = j?.cantidad ?? 1;
+  const it = {...(f.items || {})}; n = Math.max(0, Math.min(max, n)); if (n) it[id] = n; else delete it[id];
+  const nf = {...f, items: it}; ferias = ferias.map(x => x.id === f.id ? nf : x); renderVentas(); guardarItems(nf);
+}
+function textoLista() {
+  const f = feria(), c = calc();
+  const llev = items.filter(j => c.llevo[j.id]).sort(byCode);
+  return `Lista de piezas a la venta\n${fFecha(f.fecha)} · ${f.lugar || ''}\n\n` + llev.map(j => `${j.codigo} · ${j.nombre} · ${money(j.precio)} · Cant. ${c.llevo[j.id]}`).join('\n') + `\n\nTotal: ${c.piezas} piezas, ${c.uds} unidades, valor ${money(c.valor)}`;
+}
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+async function pdfLista() {
+  const f = feria(), c = calc();
+  const llev = items.filter(j => c.llevo[j.id]).sort(byCode);
+  if (!llev.length) { toast('Primero elige qué piezas llevas'); return; }
+  try {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    const {jsPDF} = window.jspdf; const doc = new jsPDF({unit: 'pt', format: 'letter'});
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('Lista de piezas a la venta', 40, 50);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90);
+    doc.text(`Joyas tejidas a mano  ·  ${fFecha(f.fecha)}  ·  ${f.lugar || ''}  ·  WhatsApp +503 7737-2794`, 40, 68);
+    doc.autoTable({startY: 84, head: [['Código', 'Pieza', 'Precio', 'Cant.', 'Vendidas', 'Total vendido']],
+      body: llev.map(j => [j.codigo, j.nombre, money(j.precio), String(c.llevo[j.id]), '', '']),
+      foot: [['', `${c.piezas} piezas`, '', String(c.uds), '', '']],
+      theme: 'grid', styles: {fontSize: 10, cellPadding: 6, lineColor: [214, 198, 174], textColor: [42, 31, 24]},
+      headStyles: {fillColor: [42, 31, 24], textColor: [247, 240, 229]}, footStyles: {fillColor: [239, 229, 214], textColor: [42, 31, 24]},
+      columnStyles: {0: {cellWidth: 52}, 2: {halign: 'right', cellWidth: 58}, 3: {halign: 'center', cellWidth: 40}, 4: {halign: 'center', cellWidth: 60}, 5: {halign: 'right', cellWidth: 78}}});
+    const y = doc.lastAutoTable.finalY + 26; doc.setFontSize(11);
+    doc.text(`Valor total a precio de lista: ${money(c.valor)}`, 40, y);
+    doc.text('Total vendido: ______________     Efectivo: ______________     Transferencia: ______________', 40, y + 22);
+    const blob = doc.output('blob');
+    if (downloads) { try { await downloads.save({filename: `Lista venta ${f.fecha}.pdf`, data: blob}); return; } catch {} }
+    verLista();
+  } catch { verLista(); }
+}
+function verLista() {
+  $('vdlgF').innerHTML = `<h2>Lista para el lugar</h2><div class="vlist"><pre>${esc(textoLista())}</pre></div><div class="vbtns"><button class="btn" type="button" data-x="1">Cerrar</button><button class="btn dark" type="button" data-copy="1">Copiar</button></div>`;
+  $('vdlg').classList.remove('hide');
+}
+function dlgVenta(id) {
+  const j = items.find(x => x.id === id), c = calc(); const r = (c.llevo[id] || 0) - (c.vend[id] || 0);
+  let metodo = 'efectivo';
+  $('vdlgF').innerHTML = `<h2>${esc(j.codigo)} ${esc(j.nombre)}</h2>
+    <div class="vgrid"><div><label for="sCant">Cantidad (quedan ${r})</label><input class="vin" id="sCant" type="number" min="1" max="${r}" value="1" inputmode="numeric"></div>
+    <div><label for="sPrecio">Precio por pieza (USD)</label><input class="vin" id="sPrecio" type="number" min="0" step="0.5" value="${Number(j.precio) || 0}" inputmode="decimal"></div></div>
+    <div><label style="font-size:14px;font-weight:600">Cobro</label><div class="mchips" id="sMet">${METODOS.map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${k === metodo}">${l}</button>`).join('')}</div></div>
+    <p class="err" id="sErr" style="margin:0"></p>
+    <div class="vbtns" style="justify-content:flex-end"><button class="btn" type="button" data-x="1">Cancelar</button><button class="btn dark" type="submit">Registrar venta</button></div>`;
+  $('sMet').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; metodo = b.dataset.m; $('sMet').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('vdlgF').onsubmit = async e => {
+    e.preventDefault();
+    const cant = parseInt($('sCant').value) || 0, precio = Number($('sPrecio').value) || 0;
+    if (cant < 1 || cant > r) { $('sErr').textContent = `La cantidad debe estar entre 1 y ${r}.`; return; }
+    const m = {id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), tipo: 'venta', jid: j.id, codigo: j.codigo, nombre: j.nombre, cant, precio, total: cant * precio, metodo, t: Date.now()};
+    try { await db.collection('ferias/' + fid + '/movs').doc(m.id).set(m); cerrarDlg(); toast('Venta registrada: ' + money(m.total)); } catch (err) { $('sErr').textContent = 'No se pudo guardar: ' + (err.message || 'error'); }
+  };
+  $('vdlg').classList.remove('hide'); $('sCant').focus();
+}
+function dlgGasto() {
+  $('vdlgF').innerHTML = `<h2>Registrar gasto</h2><div class="vgrid"><div><label for="gCon">Concepto</label><input class="vin" id="gCon" placeholder="Ej. transporte, bolsas" required></div>
+    <div><label for="gMon">Monto (USD)</label><input class="vin" id="gMon" type="number" min="0" step="0.25" inputmode="decimal" required></div></div><p class="err" id="gErr" style="margin:0"></p>
+    <div class="vbtns" style="justify-content:flex-end"><button class="btn" type="button" data-x="1">Cancelar</button><button class="btn dark" type="submit">Guardar gasto</button></div>`;
+  $('vdlgF').onsubmit = async e => {
+    e.preventDefault();
+    const monto = Number($('gMon').value) || 0, concepto = $('gCon').value.trim();
+    if (!concepto || monto <= 0) { $('gErr').textContent = 'Escribe el concepto y un monto mayor que 0.'; return; }
+    const m = {id: 'g' + Date.now().toString(36), tipo: 'gasto', concepto, monto, t: Date.now()};
+    try { await db.collection('ferias/' + fid + '/movs').doc(m.id).set(m); cerrarDlg(); toast('Gasto guardado'); } catch (err) { $('gErr').textContent = 'No se pudo guardar: ' + (err.message || 'error'); }
+  };
+  $('vdlg').classList.remove('hide'); $('gCon').focus();
+}
+function cerrarDlg() { $('vdlg').classList.add('hide'); $('vdlgF').onsubmit = null; $('vdlgF').innerHTML = ''; }
+$('vdlg').addEventListener('click', async e => {
+  if (e.target.id === 'vdlg' || e.target.closest('[data-x]')) { cerrarDlg(); return; }
+  if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(textoLista()); toast('Lista copiada'); } catch { toast('Mantén presionado el texto para copiarlo'); } }
+});
+async function cerrarDia() {
+  const f = feria(), c = calc(); if (!f || f.estado === 'cerrada') return;
+  try {
+    for (const [id, s] of Object.entries(c.vend)) {
+      const j = items.find(x => x.id === id); if (!j) continue;
+      const cant = Math.max(0, (j.cantidad ?? 1) - s);
+      const patch = {...j, cantidad: cant};
+      if (cant === 0) { patch.estado = 'vendida'; if (cierre?.has(id)) patch.visible = false; }
+      await db.collection('joyas').doc(id).set(patch);
+    }
+    await db.collection('ferias').doc(f.id).set({...f, estado: 'cerrada', resumen: {ventas: c.ventas, gastos: c.gastos, unidades: c.unidades, cerrada: Date.now()}});
+    cierre = null; toast('Día cerrado e inventario actualizado');
+  } catch (e) { toast('No se pudo cerrar: ' + (e.message || 'error')); }
+}
+$('venView').addEventListener('click', async e => {
+  const t = e.target.closest('button,[data-hide]'); if (!t) return;
+  const act = t.dataset.act;
+  if (act === 'menu') return menu(true);
+  if (act === 'back') { if (unsubMovs) { try { unsubMovs(); } catch {} unsubMovs = null; } fid = null; renderVentas(); return; }
+  if (t.dataset.feria) return openFeria(t.dataset.feria);
+  if (t.dataset.tab) { venTab = t.dataset.tab; cierre = null; renderVentas(); return; }
+  if (t.dataset.inc) return setLlevo(t.dataset.inc, ((feria()?.items || {})[t.dataset.inc] || 0) + 1);
+  if (t.dataset.dec) return setLlevo(t.dataset.dec, ((feria()?.items || {})[t.dataset.dec] || 0) - 1);
+  if (act === 'all' || act === 'none') {
+    const f = feria(); const it = {};
+    if (act === 'all') items.forEach(j => { if ((j.cantidad ?? 1) > 0 && j.estado !== 'vendida') it[j.id] = j.cantidad ?? 1; });
+    const nf = {...f, items: it}; ferias = ferias.map(x => x.id === f.id ? nf : x); renderVentas(); guardarItems(nf); return;
+  }
+  if (act === 'pdf') return pdfLista();
+  if (act === 'copy') { try { await navigator.clipboard.writeText(textoLista()); toast('Lista copiada'); } catch { verLista(); } return; }
+  if (t.dataset.sell) return dlgVenta(t.dataset.sell);
+  if (act === 'gasto') return dlgGasto();
+  if (t.dataset.del) {
+    if (t.dataset.armed) { try { await db.collection('ferias/' + fid + '/movs').doc(t.dataset.del).delete(); toast('Borrado'); } catch (err) { toast('No se pudo borrar'); } }
+    else { t.dataset.armed = '1'; t.textContent = '¿Seguro?'; setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = 'Borrar'; } }, 3000); }
+    return;
+  }
+  if (act === 'cierre') { const c = calc(); cierre = new Set(items.filter(j => c.vend[j.id] && (j.cantidad ?? 1) - c.vend[j.id] <= 0).map(j => j.id)); renderVentas(); return; }
+  if (act === 'cierreNo') { cierre = null; renderVentas(); return; }
+  if (act === 'cierreSi') { t.disabled = true; await cerrarDia(); return; }
+});
+$('venView').addEventListener('change', e => { const h = e.target.dataset?.hide; if (h && cierre) { e.target.checked ? cierre.add(h) : cierre.delete(h); } });
+$('venView').addEventListener('input', e => {
+  if (e.target.id === 'vPrepQ') { prepQ = e.target.value; const pos = e.target.selectionStart; renderVentas(); const n = $('vPrepQ'); n.focus(); n.setSelectionRange(pos, pos); }
+  if (e.target.id === 'vVenQ') { venQ = e.target.value; const pos = e.target.selectionStart; renderVentas(); const n = $('vVenQ'); n.focus(); n.setSelectionRange(pos, pos); }
+});
+$('venView').addEventListener('submit', async e => {
+  if (e.target.id !== 'vNew') return; e.preventDefault();
+  const f = {id: 'f' + Date.now().toString(36), fecha: $('vFecha').value || hoy(), lugar: $('vLugar').value.trim(), estado: 'abierta', items: {}, creada: Date.now()};
+  const puesto = Number($('vPuesto').value) || 0;
+  try {
+    await db.collection('ferias').doc(f.id).set(f);
+    if (puesto > 0) await db.collection('ferias/' + f.id + '/movs').doc('g' + Date.now().toString(36)).set({id: 'g' + Date.now().toString(36), tipo: 'gasto', concepto: 'Puesto', monto: puesto, t: Date.now()});
+    if (!ferias.some(x => x.id === f.id)) ferias = [...ferias, f];
+    openFeria(f.id);
+  } catch (err) { toast('No se pudo crear: ' + (err.message || 'error')); }
+});
+function subFerias() {
+  if (!db) return;
+  db.collection('ferias').onSnapshot(s => {
+    ferias = s.docs.map(d => ({...d.data()}));
+    const abiertas = ferias.filter(f => f.estado !== 'cerrada').length;
+    $('navVenN').textContent = abiertas ? abiertas + ' en curso' : '';
+    if (admView === 'ven') renderVentas();
+  }, () => {});
+}
+
+/* ---------- datos ---------- */
+function setItems(list, src) { items = list; fuente = src; renderCatalog(); if (location.hash === '#admin') { if (admView === 'ven') renderVentas(); else renderAdmin(); } else if (cur && !$('detail').classList.contains('hide')) { const j = items.find(x => x.id === cur.id); if (j) openDetail(j); } }
+async function boot() {
+  try { fileItems = await (await fetch('data.json')).json(); } catch { fileItems = []; }
+  setItems(fileItems, 'archivo'); route();
+  if (!window.claude?.use) { $('admOpen').classList.add('hide'); return; }
+  db = await window.claude.use('db');
+  user = await window.claude.use('user');
+  canEdit = !!(await user?.canEdit?.().catch(() => false));
+  downloads = await window.claude.use('downloads');
+  if (canEdit) { assets = await window.claude.use('assets'); sample = await window.claude.use('sample'); }
+  if (db) {
+    subFerias();
+    db.collection('joyas').onSnapshot(snap => {
+      const list = snap.docs.map(d => d.data());
+      if (list.length) setItems(list.map(x => ({...x})), 'db');
+      else if (!snap.metadata?.fromCache) { fuente = 'archivo'; if (location.hash === '#admin') renderAdmin(); }
+    }, () => { if (location.hash === '#admin') renderAdmin(); });
+  }
+  route();
+}
+boot();
+}
+</script>
+</body>
+</html>
