@@ -1756,5 +1756,59 @@
    "img3/co26_d.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j63",
+  "codigo": "PU-15",
+  "orden": 63,
+  "nombre": "Pulsera Cadena, Perla Grande y Cierre Marino",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cadena dorada",
+   "Perla",
+   "Cierre marino"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Pulsera de cadena dorada con una perla grande engarzada con espirales doradas y un cierre marino que también sirve de adorno.",
+  "notas": "Mismo estilo que PU-09 y PU-16.",
+  "portada": "img3/pu15.webp",
+  "fotos": [
+   "img3/pu15.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j64",
+  "codigo": "PU-16",
+  "orden": 64,
+  "nombre": "Pulsera Cadena, Perla Pequeña y Cierre Marino",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cadena dorada",
+   "Perla",
+   "Cierre marino"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Pulsera de cadena dorada que combina eslabones torzal y eslabones largos, con un cierre marino y una perla pequeña colgante.",
+  "notas": "Mismo estilo que PU-09 y PU-15.",
+  "portada": "img3/pu16.webp",
+  "fotos": [
+   "img3/pu16.webp"
+  ],
+  "modelo3d": ""
  }
 ]
