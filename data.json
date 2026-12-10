@@ -1647,5 +1647,58 @@
    "img3/ar14.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j59",
+  "codigo": "CO-23",
+  "orden": 59,
+  "nombre": "Collar Corazón de Cristalitos",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada",
+   "Dije con cristalitos"
+  ],
+  "colores": [
+   "Dorado",
+   "Rosado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada fina con un dije de corazón cubierto de cristalitos. Delicado, ideal para regalar o para todos los días.",
+  "notas": "",
+  "portada": "img3/co23.webp",
+  "fotos": [
+   "img3/co23.webp",
+   "img3/co23_d.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j60",
+  "codigo": "CO-24",
+  "orden": 60,
+  "nombre": "Collar Flor Dorada",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada",
+   "Dije dorado"
+  ],
+  "colores": [
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada fina con un dije de flor dorada de pétalos con volumen. Sencillo y luminoso.",
+  "notas": "",
+  "portada": "img3/co24.webp",
+  "fotos": [
+   "img3/co24.webp",
+   "img3/co24_d.webp"
+  ],
+  "modelo3d": ""
  }
 ]
