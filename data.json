@@ -1700,5 +1700,61 @@
    "img3/co24_d.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j61",
+  "codigo": "CO-25",
+  "orden": 61,
+  "nombre": "Collar Cadena Gruesa y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada tipo cubana",
+   "Perla"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 20,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada tipo cubana, medio gruesa, con una perla al centro engarzada con casquillos dorados. Moderno y con presencia.",
+  "notas": "",
+  "portada": "img3/co25.webp",
+  "fotos": [
+   "img3/co25.webp",
+   "img3/co25_d.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j62",
+  "codigo": "CO-26",
+  "orden": 62,
+  "nombre": "Collar Estrella y Turquesa",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada tipo clip",
+   "Cuentas turquesa",
+   "Cuentas doradas",
+   "Dije de estrella"
+  ],
+  "colores": [
+   "Dorado",
+   "Turquesa"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena fina de eslabones tipo clip con un tramo de cuentas turquesa y doradas, y una estrellita dorada al centro. Fresco y delicado.",
+  "notas": "",
+  "portada": "img3/co26.webp",
+  "fotos": [
+   "img3/co26.webp",
+   "img3/co26_d.webp"
+  ],
+  "modelo3d": ""
  }
 ]
