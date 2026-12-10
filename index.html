@@ -777,6 +777,20 @@ function textoLista() {
   return `Lista de piezas a la venta\n${fFecha(f.fecha)} · ${f.lugar || ''}\n\n` + llev.map(j => `${j.codigo} · ${j.nombre} · ${money(j.precio)} · Cant. ${c.llevo[j.id]}`).join('\n') + `\n\nTotal: ${c.piezas} piezas, ${c.uds} unidades, valor ${money(c.valor)}`;
 }
 function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+function fotoPdf(j) {
+  return new Promise(res => {
+    const src = j.portada ? thumb(j.portada) : (j.fotos || [])[0];
+    if (!src || !safeSrc(src)) return res(null);
+    const img = new Image();
+    img.onload = () => { try {
+      const S = 160, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d');
+      g.fillStyle = '#f3ebe0'; g.fillRect(0, 0, S, S);
+      const k = isCut(src) ? Math.min(S / img.width, S / img.height) * 0.9 : Math.max(S / img.width, S / img.height);
+      const w = img.width * k, h = img.height * k; g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+      res(cv.toDataURL('image/jpeg', 0.82)); } catch { res(null); } };
+    img.onerror = () => res(null); img.src = src;
+  });
+}
 async function pdfLista() {
   const f = feria(), c = calc();
   const llev = items.filter(j => c.llevo[j.id]).sort(byCode);
@@ -788,12 +802,15 @@ async function pdfLista() {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('Lista de piezas a la venta', 40, 50);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90);
     doc.text(`Joyas tejidas a mano  ·  ${fFecha(f.fecha)}  ·  ${f.lugar || ''}  ·  WhatsApp +503 7737-2794`, 40, 68);
-    doc.autoTable({startY: 84, head: [['Código', 'Pieza', 'Precio', 'Cant.', 'Vendidas', 'Total vendido']],
-      body: llev.map(j => [j.codigo, j.nombre, money(j.precio), String(c.llevo[j.id]), '', '']),
-      foot: [['', `${c.piezas} piezas`, '', String(c.uds), '', '']],
+    const fotos = await Promise.all(llev.map(j => fotoPdf(j)));
+    doc.autoTable({startY: 84, head: [['Foto', 'Código', 'Pieza', 'Precio', 'Cant.', 'Vendidas', 'Total vendido']],
+      body: llev.map(j => ['', j.codigo, j.nombre, money(j.precio), String(c.llevo[j.id]), '', '']),
+      foot: [['', '', `${c.piezas} piezas`, '', String(c.uds), '', '']],
+      bodyStyles: {minCellHeight: 58, valign: 'middle'},
+      didDrawCell: d => { if (d.section === 'body' && d.column.index === 0) { const im = fotos[d.row.index]; if (im) { const s = Math.min(d.cell.width, d.cell.height) - 6; doc.addImage(im, 'JPEG', d.cell.x + (d.cell.width - s) / 2, d.cell.y + (d.cell.height - s) / 2, s, s); } } },
       theme: 'grid', styles: {fontSize: 10, cellPadding: 6, lineColor: [214, 198, 174], textColor: [42, 31, 24]},
       headStyles: {fillColor: [42, 31, 24], textColor: [247, 240, 229]}, footStyles: {fillColor: [239, 229, 214], textColor: [42, 31, 24]},
-      columnStyles: {0: {cellWidth: 52}, 2: {halign: 'right', cellWidth: 58}, 3: {halign: 'center', cellWidth: 40}, 4: {halign: 'center', cellWidth: 60}, 5: {halign: 'right', cellWidth: 78}}});
+      columnStyles: {0: {cellWidth: 60}, 1: {cellWidth: 50}, 3: {halign: 'right', cellWidth: 50}, 4: {halign: 'center', cellWidth: 38}, 5: {halign: 'center', cellWidth: 58}, 6: {halign: 'right', cellWidth: 80}}});
     const y = doc.lastAutoTable.finalY + 26; doc.setFontSize(11);
     doc.text(`Valor total a precio de lista: ${money(c.valor)}`, 40, y);
     doc.text('Total vendido: ______________     Efectivo: ______________     Transferencia: ______________', 40, y + 22);
