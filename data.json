@@ -1566,5 +1566,34 @@
    "img3/pu14.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j56",
+  "codigo": "CJ-06",
+  "orden": 56,
+  "nombre": "Conjunto Perla Barroca y Gota Dorada",
+  "tipo": "Conjuntos",
+  "materiales": [
+   "Perlas barrocas",
+   "Cadena dorada torzal",
+   "Aretes de gota dorada"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Collar de cadena dorada torzal con una perla barroca colgante, con aretes de gota dorada y perla barroca a juego. Elegante y luminoso.",
+  "notas": "Incluye collar y aretes.",
+  "portada": "img3/2686.webp",
+  "fotos": [
+   "img3/2686.webp",
+   "img3/2687.webp",
+   "img3/2688.webp"
+  ],
+  "modelo3d": ""
  }
 ]
