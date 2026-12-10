@@ -1429,5 +1429,142 @@
    "img3/2679.webp"
   ],
   "modelo3d": ""
+ },
+ {
+  "id": "j51",
+  "codigo": "PU-10",
+  "orden": 51,
+  "nombre": "Pulsera Doble Rosa y Perla",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Perla",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Rosado",
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 6,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Pulsera de dos vueltas de cristales facetados color rosa, con cuentas doradas y una perla al centro.",
+  "notas": "",
+  "portada": "img3/pu10.webp",
+  "fotos": [
+   "img3/pu10.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j52",
+  "codigo": "PU-11",
+  "orden": 52,
+  "nombre": "Pulsera Roja Ojo de Nácar",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Dije de nácar",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Rojo",
+   "Blanco",
+   "Turquesa"
+  ],
+  "precio": 5,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales rojos facetados con un ojo protector de nácar al centro, entre dos cuentas doradas.",
+  "notas": "",
+  "portada": "img3/pu11.webp",
+  "fotos": [
+   "img3/pu11.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j53",
+  "codigo": "PU-12",
+  "orden": 53,
+  "nombre": "Pulsera Aqua",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Cuentas de vidrio",
+   "Piedra azul",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Aqua",
+   "Celeste"
+  ],
+  "precio": 5,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales color aqua con cuentas de vidrio decoradas y una piedra azul al centro, con detalles dorados.",
+  "notas": "",
+  "portada": "img3/pu12.webp",
+  "fotos": [
+   "img3/pu12.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j54",
+  "codigo": "PU-13",
+  "orden": 54,
+  "nombre": "Pulsera Roja Corazón",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Dije dorado"
+  ],
+  "colores": [
+   "Rojo",
+   "Dorado"
+  ],
+  "precio": 5,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales rojos tornasolados con un dije dorado de corazón calado.",
+  "notas": "",
+  "portada": "img3/pu13.webp",
+  "fotos": [
+   "img3/pu13.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j55",
+  "codigo": "PU-14",
+  "orden": 55,
+  "nombre": "Pulsera Azul Ojo Turco",
+  "tipo": "Pulseras",
+  "materiales": [
+   "Cristales facetados",
+   "Ojos turcos",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Azul",
+   "Dorado"
+  ],
+  "precio": 5,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales azul cobalto con tres ojos turcos y pequeñas cuentas doradas. Un amuleto de protección.",
+  "notas": "",
+  "portada": "img3/pu14.webp",
+  "fotos": [
+   "img3/pu14.webp"
+  ],
+  "modelo3d": ""
  }
 ]
