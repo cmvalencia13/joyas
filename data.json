@@ -1779,5 +1779,594 @@
   "precio": 12,
   "tipo": "Pulseras",
   "visible": true
+ },
+ {
+  "id": "j65",
+  "codigo": "CO-27",
+  "orden": 65,
+  "nombre": "Collar Mostacilla Turquesa y Cruz",
+  "tipo": "Collares",
+  "materiales": [
+   "Mostacilla",
+   "Cruz tipo turquesa",
+   "Cierre dorado"
+  ],
+  "colores": [
+   "Turquesa",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Mostacilla turquesa con una cruz de piedra tipo turquesa al centro. Fresco y sencillo.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2732.webp",
+  "fotos": [
+   "img3/2732.webp",
+   "img3/2733.webp",
+   "img3/2734.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j66",
+  "codigo": "CO-28",
+  "orden": 66,
+  "nombre": "Collar Cristal Gris y Dorado",
+  "tipo": "Collares",
+  "materiales": [
+   "Cuentas grises tipo labradorita",
+   "Cuentas doradas",
+   "Cierre dorado con extensión"
+  ],
+  "colores": [
+   "Gris",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cuentas grises facetadas con brillo plateado, alternadas con cuentitas doradas. Elegante y fácil de combinar.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2723.webp",
+  "fotos": [
+   "img3/2723.webp",
+   "img3/2724.webp",
+   "img3/2725.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j67",
+  "codigo": "CO-29",
+  "orden": 67,
+  "nombre": "Collar Moño de Cristales Negros",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristales facetados",
+   "Cierre dorado con extensión"
+  ],
+  "colores": [
+   "Negro",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Collar de cristalitos negros que termina en un moño tejido al frente. Romántico y con mucho estilo.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2726.webp",
+  "fotos": [
+   "img3/2726.webp",
+   "img3/2727.webp",
+   "img3/2728.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j68",
+  "codigo": "CO-30",
+  "orden": 68,
+  "nombre": "Collar Azul Cobalto y Corazón",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristales facetados",
+   "Cuentas doradas",
+   "Dije de corazón"
+  ],
+  "colores": [
+   "Azul",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristales azul cobalto con un tramo de cuentas doradas y un dije de corazón azul enmarcado en dorado.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2729.webp",
+  "fotos": [
+   "img3/2729.webp",
+   "img3/2730.webp",
+   "img3/2731.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j69",
+  "codigo": "CO-31",
+  "orden": 69,
+  "nombre": "Collar Cristal Champán y Perla",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristalitos facetados",
+   "Perla",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Champán",
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristalitos color champán con una perla al centro y cuentitas doradas. Delicado y luminoso.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2737.webp",
+  "fotos": [
+   "img3/2737.webp",
+   "img3/2738.webp",
+   "img3/2739.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j70",
+  "codigo": "CO-32",
+  "orden": 70,
+  "nombre": "Collar Cristal Plata y Dorado",
+  "tipo": "Collares",
+  "materiales": [
+   "Cristalitos facetados",
+   "Cuentas doradas",
+   "Dije de corazón en el cierre"
+  ],
+  "colores": [
+   "Plateado",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cristalitos plateados con detalles dorados y un corazoncito colgando del cierre. Fino para todos los días.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2740.webp",
+  "fotos": [
+   "img3/2740.webp",
+   "img3/2741.webp",
+   "img3/2742.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j71",
+  "codigo": "AR-15",
+  "orden": 71,
+  "nombre": "Aretes Corazón Rojo Tejido",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cristales",
+   "Alambre bañado en oro",
+   "Poste"
+  ],
+  "colores": [
+   "Rojo",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Corazones tejidos a mano con cristalitos rojos y borde dorado, de poste. Perfectos para regalar.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2743.webp",
+  "fotos": [
+   "img3/2743.webp",
+   "img3/2744.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j72",
+  "codigo": "AR-16",
+  "orden": 72,
+  "nombre": "Aretes Morado y Perla",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cuenta morada",
+   "Perla",
+   "Gancho dorado"
+  ],
+  "colores": [
+   "Morado",
+   "Blanco perla"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Una cuenta morada intensa sobre una perla, colgando de gancho dorado. Sencillos y con color.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2745.webp",
+  "fotos": [
+   "img3/2745.webp",
+   "img3/2746.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j73",
+  "codigo": "AR-17",
+  "orden": 73,
+  "nombre": "Aretes Corazón de Cristal",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cristales",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Transparente",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Corazones rellenos de cristalitos transparentes engarzados en alambre dorado. Brillan con cada movimiento.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2747.webp",
+  "fotos": [
+   "img3/2747.webp",
+   "img3/2748.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j74",
+  "codigo": "AR-18",
+  "orden": 74,
+  "nombre": "Aretes Trébol Verde",
+  "tipo": "Aretes",
+  "materiales": [
+   "Alambre bañado en oro",
+   "Cristales verdes"
+  ],
+  "colores": [
+   "Verde",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Tres espirales de alambre dorado con un cristal verde en cada una, en forma de trébol.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2749.webp",
+  "fotos": [
+   "img3/2749.webp",
+   "img3/2750.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j75",
+  "codigo": "AR-19",
+  "orden": 75,
+  "nombre": "Aretes Estrella Dorada",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Dije de estrella"
+  ],
+  "colores": [
+   "Dorado"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Argolla dorada de la que cuelga una estrella calada dentro de un aro. Moderno y ligero.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2751.webp",
+  "fotos": [
+   "img3/2751.webp",
+   "img3/2752.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j76",
+  "codigo": "AR-20",
+  "orden": 76,
+  "nombre": "Aretes Corazón Verde",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cuentas verdes tipo jade",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Verde",
+   "Dorado"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Corazones tejidos con cuentas verdes tipo jade y alambre dorado. Llamativos y artesanales.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2753.webp",
+  "fotos": [
+   "img3/2753.webp",
+   "img3/2754.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j77",
+  "codigo": "AR-21",
+  "orden": 77,
+  "nombre": "Aretes Porcelana Azul",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cuenta de porcelana",
+   "Cuenta azul",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Azul",
+   "Blanco",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cuenta de porcelana pintada en azul envuelta en espiral dorada, con una cuenta azul arriba.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2756.webp",
+  "fotos": [
+   "img3/2756.webp",
+   "img3/2757.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j78",
+  "codigo": "AR-22",
+  "orden": 78,
+  "nombre": "Aretes Aro Turquesa Fino",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Cuentas tipo turquesa"
+  ],
+  "colores": [
+   "Turquesa",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Argolla dorada con un aro de cuentas tipo turquesa y cuentitas doradas.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2758.webp",
+  "fotos": [
+   "img3/2758.webp",
+   "img3/2759.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j79",
+  "codigo": "AR-23",
+  "orden": 79,
+  "nombre": "Aretes Coral Tejido",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cuentas rojas",
+   "Alambre bañado en oro",
+   "Poste"
+  ],
+  "colores": [
+   "Rojo coral",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Botones de cuentas rojo coral tejidos con alambre dorado, de poste. Alegres y con mucho color.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2760.webp",
+  "fotos": [
+   "img3/2760.webp",
+   "img3/2761.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j80",
+  "codigo": "AR-24",
+  "orden": 80,
+  "nombre": "Aretes Aro de Perlas y Dorado",
+  "tipo": "Aretes",
+  "materiales": [
+   "Argolla dorada",
+   "Perlas",
+   "Cuentas doradas"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Argolla dorada con un aro de perlas y cuentas doradas. Clásicos y luminosos.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2762.webp",
+  "fotos": [
+   "img3/2762.webp",
+   "img3/2763.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j81",
+  "codigo": "AR-25",
+  "orden": 81,
+  "nombre": "Aretes Porcelana Roja",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cuenta de porcelana",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Rojo",
+   "Blanco",
+   "Dorado"
+  ],
+  "precio": 12,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cuenta de porcelana con flores rojas envuelta en espiral de alambre dorado.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2764.webp",
+  "fotos": [
+   "img3/2764.webp",
+   "img3/2765.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j82",
+  "codigo": "AR-26",
+  "orden": 82,
+  "nombre": "Aretes Gota de Perla",
+  "tipo": "Aretes",
+  "materiales": [
+   "Perla",
+   "Alambre bañado en oro",
+   "Gancho dorado"
+  ],
+  "colores": [
+   "Blanco perla",
+   "Dorado"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Una perla en forma de gota envuelta en alambre dorado. Elegantes para cualquier ocasión.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2766.webp",
+  "fotos": [
+   "img3/2766.webp",
+   "img3/2767.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j83",
+  "codigo": "AR-27",
+  "orden": 83,
+  "nombre": "Aretes Moño Negro",
+  "tipo": "Aretes",
+  "materiales": [
+   "Cristales facetados",
+   "Gancho dorado"
+  ],
+  "colores": [
+   "Negro",
+   "Dorado"
+  ],
+  "precio": 10,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Moños tejidos con cristalitos negros, de gancho dorado. Hacen juego con el Collar Moño Negro (CO-07).",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2768.webp",
+  "fotos": [
+   "img3/2768.webp",
+   "img3/2769.webp",
+   "img3/2770.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j84",
+  "codigo": "CO-33",
+  "orden": 84,
+  "nombre": "Collar Cruz de Perlas Torzal",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada torzal",
+   "Perlas",
+   "Alambre bañado en oro"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada torzal con una cruz de perlas unida al centro con alambre dorado.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2772.webp",
+  "fotos": [
+   "img3/2772.webp",
+   "img3/2773.webp",
+   "img3/2774.webp"
+  ],
+  "modelo3d": ""
+ },
+ {
+  "id": "j85",
+  "codigo": "CO-34",
+  "orden": 85,
+  "nombre": "Collar Moño de Perlas",
+  "tipo": "Collares",
+  "materiales": [
+   "Cadena dorada",
+   "Perlitas"
+  ],
+  "colores": [
+   "Dorado",
+   "Blanco perla"
+  ],
+  "precio": 15,
+  "estado": "disponible",
+  "cantidad": 1,
+  "visible": true,
+  "descripcion": "Cadena dorada con un moño grande formado con perlitas. Delicado y muy de moda.",
+  "notas": "Precio preliminar; revisar.",
+  "portada": "img3/2775.webp",
+  "fotos": [
+   "img3/2775.webp",
+   "img3/2776.webp"
+  ],
+  "modelo3d": ""
  }
 ]

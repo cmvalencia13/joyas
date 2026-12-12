@@ -33,7 +33,11 @@ decide lo más razonable y deja anotado en el resumen final lo que haya que conf
 
 2. **Estado.** Lee `herramientas/estado.json`. Busca en Drive:
    `parentId = '<carpeta>' and createdTime > '<ultima_foto_procesada>'`, ordenado por `createdTime`.
-   Descarta los ids que ya estén en `fotos_procesadas`. Lo que quede son fotos nuevas.
+   Haz también la misma búsqueda en la raíz de "Mi unidad" (`parentId = 'root'`) con
+   `mimeType contains 'image/'`: a veces las fotos se suben ahí por error. De la raíz toma solo fotos que
+   claramente sean de joyas (las demás no son del catálogo: no las toques ni las menciones).
+   Descarta los ids que ya estén en `fotos_procesadas` y las fotos con el mismo nombre que otra ya procesada
+   (la misma foto puede estar en las dos carpetas). Lo que quede son fotos nuevas.
 
 3. **Sincroniza con el panel.** Lee toda la colección `joyas` con `db_list` (límite 1000). No copies los
    documentos completos: escribe un `resumen.json` fuera del repositorio con, por cada id, solo
