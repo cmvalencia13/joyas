@@ -1,0 +1,6 @@
+{
+ "carpeta_drive": "1VETS7p1MFOpVI3Wm0g2uRs6LxwWJVq_C",
+ "ultima_foto_procesada": "2026-12-10T19:56:18.011Z",
+ "fotos_procesadas": [],
+ "nota": "Fotos de la carpeta de Drive con createdTime posterior a ultima_foto_procesada y cuyo id no esté en fotos_procesadas son nuevas."
+}
