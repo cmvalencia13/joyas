@@ -22,6 +22,10 @@ decide lo más razonable y deja anotado en el resumen final lo que haya que conf
 - No subas al sitio ni al artifact nada que no sea `data.json`, fotos en `img3/` y `herramientas/estado.json`.
 - Si una foto parece ser de una pieza que ya está en el catálogo, no la agregues: anótala en el resumen.
 
+- Si las herramientas del artifact (`db_list`, `db_write`, `publish_files`) no están disponibles en la sesión,
+  haz igual todo lo del sitio público con el `data.json` del repositorio y di en el resumen que las piezas
+  nuevas todavía no están en el panel de Claude (no adivines ids: usa el siguiente libre de `data.json`).
+
 ## Pasos
 
 1. **Repositorio.** Agrega `cmvalencia13/joyas` a la sesión con acceso `push`, clónalo y entra a la carpeta.
