@@ -581,34 +581,6 @@
  },
  {
   "cantidad": 1,
-  "codigo": "CO-05",
-  "colores": [
-   "Dorado",
-   "Blanco perla"
-  ],
-  "descripcion": "Cadena dorada tipo cubana con una perla grande al centro. Moderno, con peso y brillo.",
-  "estado": "disponible",
-  "fotos": [
-   "img3/2602.webp",
-   "img3/2601.webp",
-   "img3/2603.webp"
-  ],
-  "id": "j22",
-  "materiales": [
-   "Cadena dorada",
-   "Perla"
-  ],
-  "modelo3d": "",
-  "nombre": "Collar Cadena Cubana y Perla",
-  "notas": "Precio preliminar.",
-  "orden": 22,
-  "portada": "img3/2602.webp",
-  "precio": 22,
-  "tipo": "Collares",
-  "visible": true
- },
- {
-  "cantidad": 1,
   "codigo": "AR-09",
   "colores": [
    "Ámbar",
@@ -1681,7 +1653,10 @@
   "estado": "disponible",
   "fotos": [
    "img3/co25.webp",
-   "img3/co25_d.webp"
+   "img3/co25_d.webp",
+   "img3/2602.webp",
+   "img3/2601.webp",
+   "img3/2603.webp"
   ],
   "id": "j61",
   "materiales": [
