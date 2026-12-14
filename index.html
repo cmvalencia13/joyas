@@ -390,7 +390,7 @@ const safeSrc = s => { s = String(s || ''); return (/^img[23]?\/(t\/)?[\w.-]+$/.
 const money = n => '$' + (Number(n) || 0).toLocaleString('es', {minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2});
 const estados = {disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida'};
 let items = [], fileItems = [], fuente = 'archivo', db = null, user = null, canEdit = false, assets = null, sample = null;
-const ui = {tipo: '', material: '', color: '', soloDisp: false};
+const ui = {tipo: '', material: '', color: '', soloDisp: false, orden: ''};
 const sorted = () => [...items].sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99) || String(a.nombre).localeCompare(b.nombre));
 const visibles = () => sorted().filter(j => j.visible !== false);
 const isCut = p => /_cut\.webp$/.test(String(p || ''));
@@ -409,12 +409,16 @@ function renderFilters() {
   const tipos = uniq('tipo');
   $('filters').innerHTML =
     [['', 'Todas'], ...tipos.map(t => [t, t])].map(([v, l]) => `<button class="chip" type="button" data-t="${esc(v)}" aria-pressed="${ui.tipo === v}">${esc(l)}</button>`).join('') +
-    `<select id="fMat" aria-label="Material"><option value="">Cualquier material</option>${uniq('materiales').map(m => `<option ${ui.material === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>` +
+    `<select id="fMat" aria-label="Material o novedades"><option value="">Cualquier material</option><optgroup label="Novedades"><option value="__nuevas" ${ui.orden === 'nuevas' ? 'selected' : ''}>Más nuevas primero</option><option value="__ult20" ${ui.orden === 'ult20' ? 'selected' : ''}>Últimas 20 añadidas</option></optgroup><optgroup label="Material">${uniq('materiales').map(m => `<option ${ui.material === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</optgroup></select>` +
     `<select id="fCol" aria-label="Color"><option value="">Cualquier color</option>${uniq('colores').map(m => `<option ${ui.color === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>` +
     `<button class="chip" type="button" id="fDisp" aria-pressed="${ui.soloDisp}">Solo disponibles</button><span class="count" id="count"></span>`;
 }
+const numId = j => parseInt(String(j.id).replace(/\D/g, '')) || 0;
 function renderGrid() {
-  const list = visibles().filter(j => (!ui.tipo || j.tipo === ui.tipo) && (!ui.material || j.materiales?.includes(ui.material)) && (!ui.color || j.colores?.includes(ui.color)) && (!ui.soloDisp || j.estado === 'disponible'));
+  let base = visibles();
+  if (ui.orden) base = [...base].sort((x, y) => numId(y) - numId(x));
+  if (ui.orden === 'ult20') { const top = new Set([...items].sort((x, y) => numId(y) - numId(x)).slice(0, 20).map(j => j.id)); base = base.filter(j => top.has(j.id)); }
+  const list = base.filter(j => (!ui.tipo || j.tipo === ui.tipo) && (!ui.material || j.materiales?.includes(ui.material)) && (!ui.color || j.colores?.includes(ui.color)) && (!ui.soloDisp || j.estado === 'disponible'));
   $('count').textContent = list.length === 1 ? '1 pieza' : list.length + ' piezas';
   $('grid').innerHTML = list.length ? list.map(j => `<button class="card ${j.estado === 'vendida' ? 'sold' : ''}" type="button" data-id="${esc(j.id)}">
     <div class="disc">${j.estado !== 'disponible' ? `<span class="badge">${esc(estados[j.estado] || j.estado)}</span>` : ''}<img class="${isCut(j.portada) ? '' : 'ph'}" src="${esc(safeSrc(thumb(j.portada || j.fotos?.[0])))}" alt="${esc(j.nombre)}" loading="lazy"></div>
@@ -427,7 +431,7 @@ $('filters').addEventListener('click', e => {
   const c = e.target.closest('[data-t]'); if (c) { ui.tipo = c.dataset.t; renderFilters(); renderGrid(); }
   if (e.target.id === 'fDisp') { ui.soloDisp = !ui.soloDisp; renderFilters(); renderGrid(); }
 });
-$('filters').addEventListener('change', e => { if (e.target.id === 'fMat') ui.material = e.target.value; if (e.target.id === 'fCol') ui.color = e.target.value; renderGrid(); });
+$('filters').addEventListener('change', e => { if (e.target.id === 'fMat') { const v = e.target.value; ui.orden = v.startsWith('__') ? v.slice(2) : ''; ui.material = v.startsWith('__') ? '' : v; } if (e.target.id === 'fCol') ui.color = e.target.value; renderGrid(); });
 $('grid').addEventListener('click', e => { const c = e.target.closest('[data-id]'); if (c) location.hash = c.dataset.id; });
 
 /* ---------- detalle ---------- */
